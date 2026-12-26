@@ -120,8 +120,9 @@ def main():
         for name in RUNS:
             box(name, "-m", "sim.campaign", name, "--workers", str(WORKERS))
         failed = live_demo("results/work/demo", 130, 40, "results/demo.json")
+        box("report", "tools/report.py", memory="300m", cpus=1)  # the tests compare the documents with the saved runs
         failed |= tests()
-        box("report", "tools/report.py", memory="300m", cpus=1)
+        box("report", "tools/report.py", memory="300m", cpus=1)  # and the documents say how many tests passed
     sys.exit(1 if failed else 0)
 
 

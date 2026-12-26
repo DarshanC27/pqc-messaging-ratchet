@@ -29,7 +29,7 @@ You need Python 3 and Docker. Everything runs in containers with memory limits. 
 python run.py tests     the tests, with a short live demo (a few minutes)
 python run.py quick     every experiment at a small scale
 python run.py demo      Alice, Bob and a mail relay in three containers
-python run.py           everything at full scale (about an hour on 4 processors)
+python run.py           everything at full scale (about 40 minutes on 4 processors)
 ```
 
 A full run saves each finished part at once. If you stop it, the next start carries on from there.

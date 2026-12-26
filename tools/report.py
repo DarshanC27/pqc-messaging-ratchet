@@ -86,7 +86,7 @@ class Facts:
 
     def waiting_table(self):
         return (["Chat pattern", *(f"{percent(loss)} lost" for loss in LOSSES)],
-                [[PATTERNS[p], *(num(self.at("pieces32", p, loss)["on_the_way"], 1 if self.at("pieces32", p, loss)["on_the_way"] % 1 else 0) for loss in LOSSES)] for p in PATTERNS])
+                [[PATTERNS[p], *(num(v, 1) if (v := self.at("pieces32", p, loss)["on_the_way"]) else "0" for loss in LOSSES)] for p in PATTERNS])
 
     def delay_table(self):
         rows = sorted(self.s["delay"].items(), key=lambda kv: float(kv[0]))
