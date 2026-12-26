@@ -1,0 +1,36 @@
+{
+ "messages": 260,
+ "fate": {
+  "sent": 227,
+  "late": 15,
+  "lost": 18
+ },
+ "all_read": true,
+ "epochs": 2,
+ "bytes_recorded": 32351,
+ "leaks": [
+  "alice"
+ ],
+ "control_found": true,
+ "copied_before_message": 84,
+ "theft": {
+  "copy": {
+   "readable_later": 2,
+   "last": 2,
+   "tried_later": 177,
+   "old": 0,
+   "on_the_way": 2,
+   "right_text": true
+  },
+  "copy_and_quantum": {
+   "readable_later": 108,
+   "last": 109,
+   "tried_later": 177,
+   "old": 0,
+   "on_the_way": 2,
+   "right_text": true
+  }
+ },
+ "seconds": 14.4,
+ "good": false
+}
