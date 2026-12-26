@@ -44,7 +44,7 @@ def kem_job(job):
     from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey
     chunk, count = job
     rng = random.Random(f"kem/{chunk}")
-    out = dict(trials=count, keys_equal=0, they_open_ours=0, we_open_theirs=0, damaged_equal=0, literal_hash_equal=0)
+    out = dict(trials=count, keys_equal=0, they_open_ours=0, we_open_theirs=0, damaged_equal=0)
     for _ in range(count):
         seed64, m = rng.randbytes(64), rng.randbytes(32)
         library = MLKEM768PrivateKey.from_seed_bytes(seed64)

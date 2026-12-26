@@ -1,0 +1,2893 @@
+{
+ "grid": {
+  "pieces32/turns/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13914,
+   "extra": 32.8,
+   "extra_max": 38,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 1.5,
+    "worst": 2,
+    "most": 2,
+    "last_median": 1.5,
+    "last_worst": 2,
+    "never": 0,
+    "lowest_conversation": 1.5,
+    "highest_conversation": 1.5
+   },
+   "later": {
+    "median": 123.0,
+    "worst": 166,
+    "most": 172,
+    "last_median": 123.0,
+    "last_worst": 166,
+    "never": 0,
+    "lowest_conversation": 112.5,
+    "highest_conversation": 140.5
+   }
+  },
+  "classical/turns/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 1.5,
+    "worst": 2,
+    "most": 2,
+    "last_median": 1.5,
+    "last_worst": 2,
+    "never": 0,
+    "lowest_conversation": 1.5,
+    "highest_conversation": 1.5
+   },
+   "later": {
+    "median": 1042.0,
+    "worst": 1730,
+    "most": 1799,
+    "last_median": 1042.0,
+    "last_worst": 1730,
+    "never": 512,
+    "lowest_conversation": 798.0,
+    "highest_conversation": 1212.5
+   }
+  },
+  "pieces64/turns/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13356,
+   "extra": 59.6,
+   "extra_max": 70,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 1.5,
+    "worst": 2,
+    "most": 2,
+    "last_median": 1.5,
+    "last_worst": 2,
+    "never": 0,
+    "lowest_conversation": 1.5,
+    "highest_conversation": 1.5
+   },
+   "later": {
+    "median": 66.0,
+    "worst": 85,
+    "most": 88,
+    "last_median": 66.0,
+    "last_worst": 85,
+    "never": 0,
+    "lowest_conversation": 60.0,
+    "highest_conversation": 69.5
+   }
+  },
+  "every50/turns/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13065,
+   "extra": 48.0,
+   "extra_max": 1223,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 1.0,
+    "worst": 2,
+    "most": 2,
+    "last_median": 1.0,
+    "last_worst": 2,
+    "never": 0,
+    "lowest_conversation": 1.0,
+    "highest_conversation": 1.5
+   },
+   "later": {
+    "median": 25.0,
+    "worst": 49,
+    "most": 52,
+    "last_median": 25.0,
+    "last_worst": 49,
+    "never": 0,
+    "lowest_conversation": 20.5,
+    "highest_conversation": 32.0
+   }
+  },
+  "pieces128/turns/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13095,
+   "extra": 116.4,
+   "extra_max": 135,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 1.5,
+    "worst": 2,
+    "most": 2,
+    "last_median": 1.5,
+    "last_worst": 2,
+    "never": 0,
+    "lowest_conversation": 1.5,
+    "highest_conversation": 1.5
+   },
+   "later": {
+    "median": 33.0,
+    "worst": 42,
+    "most": 44,
+    "last_median": 33.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 28.0,
+    "highest_conversation": 37.0
+   }
+  },
+  "whole/turns/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 12968,
+   "extra": 480.1,
+   "extra_max": 1160,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 1.5,
+    "worst": 2,
+    "most": 2,
+    "last_median": 1.5,
+    "last_worst": 2,
+    "never": 0,
+    "lowest_conversation": 1.5,
+    "highest_conversation": 1.5
+   },
+   "later": {
+    "median": 5.0,
+    "worst": 8,
+    "most": 8,
+    "last_median": 5.0,
+    "last_worst": 8,
+    "never": 0,
+    "lowest_conversation": 5.0,
+    "highest_conversation": 6.0
+   }
+  },
+  "classical/turns/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 22.9,
+   "today": {
+    "median": 2.0,
+    "worst": 4,
+    "most": 6,
+    "last_median": 2.0,
+    "last_worst": 4,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 1017.5,
+    "worst": 1725,
+    "most": 1797,
+    "last_median": 1017.5,
+    "last_worst": 1725,
+    "never": 512,
+    "lowest_conversation": 853.0,
+    "highest_conversation": 1151.5
+   }
+  },
+  "every50/turns/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13100,
+   "extra": 49.7,
+   "extra_max": 1223,
+   "on_the_way": 22.9,
+   "today": {
+    "median": 2.0,
+    "worst": 4,
+    "most": 6,
+    "last_median": 2.0,
+    "last_worst": 4,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 29.0,
+    "worst": 51,
+    "most": 58,
+    "last_median": 29.0,
+    "last_worst": 51,
+    "never": 0,
+    "lowest_conversation": 19.0,
+    "highest_conversation": 38.0
+   }
+  },
+  "pieces32/turns/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13674,
+   "extra": 32.8,
+   "extra_max": 38,
+   "on_the_way": 22.9,
+   "today": {
+    "median": 2.0,
+    "worst": 4,
+    "most": 6,
+    "last_median": 2.0,
+    "last_worst": 4,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 135.5,
+    "worst": 176,
+    "most": 188,
+    "last_median": 136.0,
+    "last_worst": 176,
+    "never": 0,
+    "lowest_conversation": 120.5,
+    "highest_conversation": 147.0
+   }
+  },
+  "pieces128/turns/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13058,
+   "extra": 116.0,
+   "extra_max": 135,
+   "on_the_way": 22.9,
+   "today": {
+    "median": 2.0,
+    "worst": 4,
+    "most": 6,
+    "last_median": 2.0,
+    "last_worst": 4,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 37.0,
+    "worst": 46,
+    "most": 52,
+    "last_median": 37.0,
+    "last_worst": 46,
+    "never": 0,
+    "lowest_conversation": 32.0,
+    "highest_conversation": 41.0
+   }
+  },
+  "pieces64/turns/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13267,
+   "extra": 59.6,
+   "extra_max": 70,
+   "on_the_way": 22.9,
+   "today": {
+    "median": 2.0,
+    "worst": 4,
+    "most": 6,
+    "last_median": 2.0,
+    "last_worst": 4,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 67.0,
+    "worst": 91,
+    "most": 98,
+    "last_median": 67.0,
+    "last_worst": 91,
+    "never": 0,
+    "lowest_conversation": 60.5,
+    "highest_conversation": 72.5
+   }
+  },
+  "whole/turns/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 12973,
+   "extra": 481.6,
+   "extra_max": 1160,
+   "on_the_way": 22.9,
+   "today": {
+    "median": 2.0,
+    "worst": 4,
+    "most": 6,
+    "last_median": 2.0,
+    "last_worst": 4,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 6.0,
+    "worst": 10,
+    "most": 14,
+    "last_median": 6.0,
+    "last_worst": 10,
+    "never": 0,
+    "lowest_conversation": 5.0,
+    "highest_conversation": 7.0
+   }
+  },
+  "every50/turns/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13056,
+   "extra": 55.1,
+   "extra_max": 1223,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 2.0,
+    "worst": 6,
+    "most": 12,
+    "last_median": 2.0,
+    "last_worst": 6,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.5
+   },
+   "later": {
+    "median": 32.0,
+    "worst": 59,
+    "most": 70,
+    "last_median": 32.0,
+    "last_worst": 59,
+    "never": 0,
+    "lowest_conversation": 27.0,
+    "highest_conversation": 40.0
+   }
+  },
+  "classical/turns/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 2.0,
+    "worst": 6,
+    "most": 12,
+    "last_median": 2.0,
+    "last_worst": 6,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.5
+   },
+   "later": {
+    "median": 1042.0,
+    "worst": 1711,
+    "most": 1784,
+    "last_median": 1042.0,
+    "last_worst": 1711,
+    "never": 512,
+    "lowest_conversation": 932.0,
+    "highest_conversation": 1219.0
+   }
+  },
+  "pieces32/turns/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14092,
+   "extra": 32.7,
+   "extra_max": 38,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 2.0,
+    "worst": 6,
+    "most": 12,
+    "last_median": 2.0,
+    "last_worst": 6,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.5
+   },
+   "later": {
+    "median": 164.0,
+    "worst": 214,
+    "most": 232,
+    "last_median": 164.0,
+    "last_worst": 214,
+    "never": 0,
+    "lowest_conversation": 158.0,
+    "highest_conversation": 180.5
+   }
+  },
+  "pieces64/turns/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13294,
+   "extra": 59.4,
+   "extra_max": 70,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 2.0,
+    "worst": 6,
+    "most": 12,
+    "last_median": 2.0,
+    "last_worst": 6,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.5
+   },
+   "later": {
+    "median": 82.0,
+    "worst": 111,
+    "most": 125,
+    "last_median": 82.0,
+    "last_worst": 112,
+    "never": 0,
+    "lowest_conversation": 77.0,
+    "highest_conversation": 86.0
+   }
+  },
+  "pieces128/turns/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13108,
+   "extra": 115.1,
+   "extra_max": 135,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 2.0,
+    "worst": 6,
+    "most": 12,
+    "last_median": 2.0,
+    "last_worst": 6,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.5
+   },
+   "later": {
+    "median": 44.0,
+    "worst": 61,
+    "most": 77,
+    "last_median": 44.0,
+    "last_worst": 62,
+    "never": 0,
+    "lowest_conversation": 38.5,
+    "highest_conversation": 47.5
+   }
+  },
+  "whole/turns/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 12961,
+   "extra": 479.8,
+   "extra_max": 1160,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 2.0,
+    "worst": 6,
+    "most": 12,
+    "last_median": 2.0,
+    "last_worst": 6,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.5
+   },
+   "later": {
+    "median": 9.0,
+    "worst": 16,
+    "most": 26,
+    "last_median": 9.0,
+    "last_worst": 16,
+    "never": 0,
+    "lowest_conversation": 8.0,
+    "highest_conversation": 9.0
+   }
+  },
+  "every50/turns/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13101,
+   "extra": 72.0,
+   "extra_max": 1223,
+   "on_the_way": 216.0,
+   "today": {
+    "median": 5.0,
+    "worst": 14,
+    "most": 22,
+    "last_median": 6.0,
+    "last_worst": 16,
+    "never": 0,
+    "lowest_conversation": 4.0,
+    "highest_conversation": 6.0
+   },
+   "later": {
+    "median": 44.0,
+    "worst": 82,
+    "most": 113,
+    "last_median": 44.0,
+    "last_worst": 83,
+    "never": 0,
+    "lowest_conversation": 38.0,
+    "highest_conversation": 55.0
+   }
+  },
+  "classical/turns/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 216.0,
+   "today": {
+    "median": 5.0,
+    "worst": 14,
+    "most": 22,
+    "last_median": 6.0,
+    "last_worst": 16,
+    "never": 0,
+    "lowest_conversation": 4.0,
+    "highest_conversation": 6.0
+   },
+   "later": {
+    "median": 1114.0,
+    "worst": 1694,
+    "most": 1779,
+    "last_median": 1114.0,
+    "last_worst": 1694,
+    "never": 512,
+    "lowest_conversation": 1010.5,
+    "highest_conversation": 1274.5
+   }
+  },
+  "pieces64/turns/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13627,
+   "extra": 58.8,
+   "extra_max": 70,
+   "on_the_way": 216.0,
+   "today": {
+    "median": 5.0,
+    "worst": 14,
+    "most": 22,
+    "last_median": 6.0,
+    "last_worst": 16,
+    "never": 0,
+    "lowest_conversation": 4.0,
+    "highest_conversation": 6.0
+   },
+   "later": {
+    "median": 147.0,
+    "worst": 209,
+    "most": 251,
+    "last_median": 148.0,
+    "last_worst": 211,
+    "never": 0,
+    "lowest_conversation": 126.0,
+    "highest_conversation": 161.5
+   }
+  },
+  "pieces32/turns/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14674,
+   "extra": 32.5,
+   "extra_max": 38,
+   "on_the_way": 216.0,
+   "today": {
+    "median": 5.0,
+    "worst": 14,
+    "most": 22,
+    "last_median": 6.0,
+    "last_worst": 16,
+    "never": 0,
+    "lowest_conversation": 4.0,
+    "highest_conversation": 6.0
+   },
+   "later": {
+    "median": 267.0,
+    "worst": 370,
+    "most": 415,
+    "last_median": 268.0,
+    "last_worst": 370,
+    "never": 0,
+    "lowest_conversation": 235.0,
+    "highest_conversation": 323.0
+   }
+  },
+  "whole/turns/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 12977,
+   "extra": 482.3,
+   "extra_max": 1159,
+   "on_the_way": 216.0,
+   "today": {
+    "median": 5.0,
+    "worst": 14,
+    "most": 22,
+    "last_median": 6.0,
+    "last_worst": 16,
+    "never": 0,
+    "lowest_conversation": 4.0,
+    "highest_conversation": 6.0
+   },
+   "later": {
+    "median": 18.0,
+    "worst": 36,
+    "most": 54,
+    "last_median": 19.5,
+    "last_worst": 38,
+    "never": 0,
+    "lowest_conversation": 15.0,
+    "highest_conversation": 20.5
+   }
+  },
+  "pieces128/turns/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13166,
+   "extra": 111.9,
+   "extra_max": 135,
+   "on_the_way": 216.0,
+   "today": {
+    "median": 5.0,
+    "worst": 14,
+    "most": 22,
+    "last_median": 6.0,
+    "last_worst": 16,
+    "never": 0,
+    "lowest_conversation": 4.0,
+    "highest_conversation": 6.0
+   },
+   "later": {
+    "median": 81.0,
+    "worst": 116,
+    "most": 148,
+    "last_median": 81.5,
+    "last_worst": 117,
+    "never": 0,
+    "lowest_conversation": 74.0,
+    "highest_conversation": 86.0
+   }
+  },
+  "classical/ninety/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 11.0,
+    "worst": 42,
+    "most": 89,
+    "last_median": 11.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 9.0,
+    "highest_conversation": 16.0
+   },
+   "later": {
+    "median": 984.0,
+    "worst": 1731,
+    "most": 1787,
+    "last_median": 984.0,
+    "last_worst": 1731,
+    "never": 512,
+    "lowest_conversation": 768.5,
+    "highest_conversation": 1149.0
+   }
+  },
+  "every50/ninety/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13171,
+   "extra": 41.4,
+   "extra_max": 1223,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 11.0,
+    "worst": 38,
+    "most": 89,
+    "last_median": 11.0,
+    "last_worst": 38,
+    "never": 0,
+    "lowest_conversation": 8.5,
+    "highest_conversation": 14.5
+   },
+   "later": {
+    "median": 37.0,
+    "worst": 77,
+    "most": 140,
+    "last_median": 37.0,
+    "last_worst": 77,
+    "never": 0,
+    "lowest_conversation": 30.5,
+    "highest_conversation": 41.0
+   }
+  },
+  "pieces64/ninety/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15041,
+   "extra": 43.0,
+   "extra_max": 72,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 11.0,
+    "worst": 42,
+    "most": 89,
+    "last_median": 11.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 9.0,
+    "highest_conversation": 16.0
+   },
+   "later": {
+    "median": 282.0,
+    "worst": 427,
+    "most": 531,
+    "last_median": 282.0,
+    "last_worst": 427,
+    "never": 0,
+    "lowest_conversation": 251.0,
+    "highest_conversation": 313.0
+   }
+  },
+  "whole/ninety/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13070,
+   "extra": 501.9,
+   "extra_max": 1159,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 11.0,
+    "worst": 42,
+    "most": 89,
+    "last_median": 11.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 9.0,
+    "highest_conversation": 16.0
+   },
+   "later": {
+    "median": 36.5,
+    "worst": 75,
+    "most": 115,
+    "last_median": 36.5,
+    "last_worst": 75,
+    "never": 0,
+    "lowest_conversation": 28.5,
+    "highest_conversation": 40.0
+   }
+  },
+  "pieces32/ninety/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 16654,
+   "extra": 24.4,
+   "extra_max": 40,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 11.0,
+    "worst": 42,
+    "most": 89,
+    "last_median": 11.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 9.0,
+    "highest_conversation": 16.0
+   },
+   "later": {
+    "median": 564.0,
+    "worst": 762,
+    "most": 923,
+    "last_median": 564.0,
+    "last_worst": 762,
+    "never": 0,
+    "lowest_conversation": 479.0,
+    "highest_conversation": 660.5
+   }
+  },
+  "pieces128/ninety/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13846,
+   "extra": 83.3,
+   "extra_max": 137,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 11.0,
+    "worst": 42,
+    "most": 89,
+    "last_median": 11.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 9.0,
+    "highest_conversation": 16.0
+   },
+   "later": {
+    "median": 161.0,
+    "worst": 246,
+    "most": 290,
+    "last_median": 161.0,
+    "last_worst": 246,
+    "never": 0,
+    "lowest_conversation": 136.0,
+    "highest_conversation": 182.0
+   }
+  },
+  "classical/ninety/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 21.1,
+   "today": {
+    "median": 12.0,
+    "worst": 43,
+    "most": 75,
+    "last_median": 12.0,
+    "last_worst": 43,
+    "never": 0,
+    "lowest_conversation": 5.5,
+    "highest_conversation": 17.0
+   },
+   "later": {
+    "median": 1079.5,
+    "worst": 1735,
+    "most": 1792,
+    "last_median": 1079.5,
+    "last_worst": 1735,
+    "never": 512,
+    "lowest_conversation": 888.5,
+    "highest_conversation": 1249.5
+   }
+  },
+  "every50/ninety/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13102,
+   "extra": 42.5,
+   "extra_max": 1223,
+   "on_the_way": 21.1,
+   "today": {
+    "median": 11.0,
+    "worst": 40,
+    "most": 70,
+    "last_median": 11.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 5.0,
+    "highest_conversation": 16.5
+   },
+   "later": {
+    "median": 39.0,
+    "worst": 81,
+    "most": 143,
+    "last_median": 39.0,
+    "last_worst": 81,
+    "never": 0,
+    "lowest_conversation": 31.0,
+    "highest_conversation": 44.0
+   }
+  },
+  "pieces32/ninety/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 16845,
+   "extra": 24.7,
+   "extra_max": 40,
+   "on_the_way": 21.1,
+   "today": {
+    "median": 12.0,
+    "worst": 43,
+    "most": 75,
+    "last_median": 12.0,
+    "last_worst": 43,
+    "never": 0,
+    "lowest_conversation": 5.5,
+    "highest_conversation": 17.0
+   },
+   "later": {
+    "median": 593.0,
+    "worst": 811,
+    "most": 989,
+    "last_median": 593.0,
+    "last_worst": 811,
+    "never": 0,
+    "lowest_conversation": 491.5,
+    "highest_conversation": 695.0
+   }
+  },
+  "pieces64/ninety/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14889,
+   "extra": 42.2,
+   "extra_max": 72,
+   "on_the_way": 21.1,
+   "today": {
+    "median": 12.0,
+    "worst": 43,
+    "most": 75,
+    "last_median": 12.0,
+    "last_worst": 43,
+    "never": 0,
+    "lowest_conversation": 5.5,
+    "highest_conversation": 17.0
+   },
+   "later": {
+    "median": 298.0,
+    "worst": 446,
+    "most": 553,
+    "last_median": 298.0,
+    "last_worst": 446,
+    "never": 0,
+    "lowest_conversation": 237.5,
+    "highest_conversation": 356.0
+   }
+  },
+  "whole/ninety/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13067,
+   "extra": 498.3,
+   "extra_max": 1159,
+   "on_the_way": 21.1,
+   "today": {
+    "median": 12.0,
+    "worst": 43,
+    "most": 75,
+    "last_median": 12.0,
+    "last_worst": 43,
+    "never": 0,
+    "lowest_conversation": 5.5,
+    "highest_conversation": 17.0
+   },
+   "later": {
+    "median": 33.0,
+    "worst": 77,
+    "most": 161,
+    "last_median": 33.0,
+    "last_worst": 77,
+    "never": 0,
+    "lowest_conversation": 26.5,
+    "highest_conversation": 48.0
+   }
+  },
+  "pieces128/ninety/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13731,
+   "extra": 82.7,
+   "extra_max": 137,
+   "on_the_way": 21.1,
+   "today": {
+    "median": 12.0,
+    "worst": 43,
+    "most": 75,
+    "last_median": 12.0,
+    "last_worst": 43,
+    "never": 0,
+    "lowest_conversation": 5.5,
+    "highest_conversation": 17.0
+   },
+   "later": {
+    "median": 161.0,
+    "worst": 266,
+    "most": 387,
+    "last_median": 161.0,
+    "last_worst": 266,
+    "never": 0,
+    "lowest_conversation": 125.0,
+    "highest_conversation": 195.0
+   }
+  },
+  "every50/ninety/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13129,
+   "extra": 47.1,
+   "extra_max": 1224,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 15.0,
+    "worst": 50,
+    "most": 73,
+    "last_median": 15.0,
+    "last_worst": 51,
+    "never": 0,
+    "lowest_conversation": 9.5,
+    "highest_conversation": 26.0
+   },
+   "later": {
+    "median": 48.0,
+    "worst": 104,
+    "most": 159,
+    "last_median": 48.0,
+    "last_worst": 104,
+    "never": 0,
+    "lowest_conversation": 39.0,
+    "highest_conversation": 57.0
+   }
+  },
+  "classical/ninety/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 16.0,
+    "worst": 54,
+    "most": 90,
+    "last_median": 16.0,
+    "last_worst": 55,
+    "never": 0,
+    "lowest_conversation": 9.5,
+    "highest_conversation": 29.5
+   },
+   "later": {
+    "median": 1074.0,
+    "worst": 1737,
+    "most": 1777,
+    "last_median": 1074.0,
+    "last_worst": 1737,
+    "never": 512,
+    "lowest_conversation": 908.5,
+    "highest_conversation": 1321.0
+   }
+  },
+  "whole/ninety/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13141,
+   "extra": 489.8,
+   "extra_max": 1159,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 16.0,
+    "worst": 54,
+    "most": 90,
+    "last_median": 16.0,
+    "last_worst": 55,
+    "never": 0,
+    "lowest_conversation": 9.5,
+    "highest_conversation": 29.5
+   },
+   "later": {
+    "median": 48.0,
+    "worst": 94,
+    "most": 152,
+    "last_median": 48.5,
+    "last_worst": 94,
+    "never": 0,
+    "lowest_conversation": 37.0,
+    "highest_conversation": 55.0
+   }
+  },
+  "pieces32/ninety/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 18572,
+   "extra": 25.1,
+   "extra_max": 40,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 16.0,
+    "worst": 54,
+    "most": 90,
+    "last_median": 16.0,
+    "last_worst": 55,
+    "never": 0,
+    "lowest_conversation": 9.5,
+    "highest_conversation": 29.5
+   },
+   "later": {
+    "median": 668.0,
+    "worst": 1003,
+    "most": 1205,
+    "last_median": 668.0,
+    "last_worst": 1003,
+    "never": 0,
+    "lowest_conversation": 549.0,
+    "highest_conversation": 912.0
+   }
+  },
+  "pieces64/ninety/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15626,
+   "extra": 41.8,
+   "extra_max": 72,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 16.0,
+    "worst": 54,
+    "most": 90,
+    "last_median": 16.0,
+    "last_worst": 55,
+    "never": 0,
+    "lowest_conversation": 9.5,
+    "highest_conversation": 29.5
+   },
+   "later": {
+    "median": 364.0,
+    "worst": 534,
+    "most": 690,
+    "last_median": 364.0,
+    "last_worst": 534,
+    "never": 0,
+    "lowest_conversation": 295.0,
+    "highest_conversation": 494.5
+   }
+  },
+  "pieces128/ninety/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14103,
+   "extra": 85.9,
+   "extra_max": 137,
+   "on_the_way": 83.0,
+   "today": {
+    "median": 16.0,
+    "worst": 54,
+    "most": 90,
+    "last_median": 16.0,
+    "last_worst": 55,
+    "never": 0,
+    "lowest_conversation": 9.5,
+    "highest_conversation": 29.5
+   },
+   "later": {
+    "median": 194.0,
+    "worst": 319,
+    "most": 460,
+    "last_median": 194.0,
+    "last_worst": 319,
+    "never": 0,
+    "lowest_conversation": 158.0,
+    "highest_conversation": 295.0
+   }
+  },
+  "classical/ninety/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 206.5,
+   "today": {
+    "median": 20.5,
+    "worst": 74,
+    "most": 130,
+    "last_median": 21.0,
+    "last_worst": 74,
+    "never": 0,
+    "lowest_conversation": 15.0,
+    "highest_conversation": 30.0
+   },
+   "later": {
+    "median": 1085.5,
+    "worst": 1756,
+    "most": 1799,
+    "last_median": 1085.5,
+    "last_worst": 1756,
+    "never": 512,
+    "lowest_conversation": 931.0,
+    "highest_conversation": 1211.5
+   }
+  },
+  "every50/ninety/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13613,
+   "extra": 52.7,
+   "extra_max": 1224,
+   "on_the_way": 206.5,
+   "today": {
+    "median": 20.0,
+    "worst": 74,
+    "most": 130,
+    "last_median": 20.0,
+    "last_worst": 74,
+    "never": 0,
+    "lowest_conversation": 15.0,
+    "highest_conversation": 28.5
+   },
+   "later": {
+    "median": 82.0,
+    "worst": 203,
+    "most": 325,
+    "last_median": 82.5,
+    "last_worst": 206,
+    "never": 0,
+    "lowest_conversation": 59.0,
+    "highest_conversation": 113.5
+   }
+  },
+  "whole/ninety/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13269,
+   "extra": 488.7,
+   "extra_max": 1160,
+   "on_the_way": 206.5,
+   "today": {
+    "median": 20.5,
+    "worst": 74,
+    "most": 130,
+    "last_median": 21.0,
+    "last_worst": 74,
+    "never": 0,
+    "lowest_conversation": 15.0,
+    "highest_conversation": 30.0
+   },
+   "later": {
+    "median": 67.0,
+    "worst": 145,
+    "most": 218,
+    "last_median": 67.0,
+    "last_worst": 145,
+    "never": 0,
+    "lowest_conversation": 49.5,
+    "highest_conversation": 83.0
+   }
+  },
+  "pieces64/ninety/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 17035,
+   "extra": 44.2,
+   "extra_max": 72,
+   "on_the_way": 206.5,
+   "today": {
+    "median": 20.5,
+    "worst": 74,
+    "most": 130,
+    "last_median": 21.0,
+    "last_worst": 74,
+    "never": 0,
+    "lowest_conversation": 15.0,
+    "highest_conversation": 30.0
+   },
+   "later": {
+    "median": 553.0,
+    "worst": 768,
+    "most": 848,
+    "last_median": 553.0,
+    "last_worst": 768,
+    "never": 0,
+    "lowest_conversation": 476.0,
+    "highest_conversation": 586.5
+   }
+  },
+  "pieces128/ninety/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15301,
+   "extra": 86.5,
+   "extra_max": 137,
+   "on_the_way": 206.5,
+   "today": {
+    "median": 20.5,
+    "worst": 74,
+    "most": 130,
+    "last_median": 21.0,
+    "last_worst": 74,
+    "never": 0,
+    "lowest_conversation": 15.0,
+    "highest_conversation": 30.0
+   },
+   "later": {
+    "median": 307.0,
+    "worst": 462,
+    "most": 571,
+    "last_median": 308.0,
+    "last_worst": 462,
+    "never": 0,
+    "lowest_conversation": 250.0,
+    "highest_conversation": 353.5
+   }
+  },
+  "classical/bursts/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 22.0,
+    "worst": 40,
+    "most": 50,
+    "last_median": 22.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 20.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 982.0,
+    "worst": 1735,
+    "most": 1799,
+    "last_median": 982.0,
+    "last_worst": 1735,
+    "never": 512,
+    "lowest_conversation": 882.5,
+    "highest_conversation": 1150.5
+   }
+  },
+  "every50/bursts/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13100,
+   "extra": 39.3,
+   "extra_max": 1223,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 21.0,
+    "worst": 39,
+    "most": 50,
+    "last_median": 21.0,
+    "last_worst": 39,
+    "never": 0,
+    "lowest_conversation": 19.5,
+    "highest_conversation": 22.5
+   },
+   "later": {
+    "median": 45.0,
+    "worst": 82,
+    "most": 109,
+    "last_median": 45.0,
+    "last_worst": 82,
+    "never": 0,
+    "lowest_conversation": 39.5,
+    "highest_conversation": 54.0
+   }
+  },
+  "pieces64/bursts/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13833,
+   "extra": 57.3,
+   "extra_max": 70,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 22.0,
+    "worst": 40,
+    "most": 50,
+    "last_median": 22.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 20.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 116.0,
+    "worst": 167,
+    "most": 252,
+    "last_median": 116.0,
+    "last_worst": 167,
+    "never": 0,
+    "lowest_conversation": 109.0,
+    "highest_conversation": 127.0
+   }
+  },
+  "pieces32/ninety/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 21552,
+   "extra": 25.0,
+   "extra_max": 40,
+   "on_the_way": 206.5,
+   "today": {
+    "median": 20.5,
+    "worst": 74,
+    "most": 130,
+    "last_median": 21.0,
+    "last_worst": 74,
+    "never": 0,
+    "lowest_conversation": 15.0,
+    "highest_conversation": 30.0
+   },
+   "later": {
+    "median": 1086.0,
+    "worst": 1457,
+    "most": 1642,
+    "last_median": 1086.0,
+    "last_worst": 1457,
+    "never": 0,
+    "lowest_conversation": 1037.0,
+    "highest_conversation": 1105.0
+   }
+  },
+  "pieces32/bursts/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14292,
+   "extra": 32.4,
+   "extra_max": 38,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 22.0,
+    "worst": 40,
+    "most": 50,
+    "last_median": 22.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 20.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 176.0,
+    "worst": 246,
+    "most": 288,
+    "last_median": 176.0,
+    "last_worst": 246,
+    "never": 0,
+    "lowest_conversation": 172.0,
+    "highest_conversation": 193.5
+   }
+  },
+  "pieces128/bursts/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13614,
+   "extra": 103.8,
+   "extra_max": 135,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 22.0,
+    "worst": 40,
+    "most": 50,
+    "last_median": 22.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 20.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 86.0,
+    "worst": 134,
+    "most": 189,
+    "last_median": 86.0,
+    "last_worst": 134,
+    "never": 0,
+    "lowest_conversation": 76.0,
+    "highest_conversation": 92.0
+   }
+  },
+  "classical/bursts/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 20.8,
+   "today": {
+    "median": 21.0,
+    "worst": 37,
+    "most": 52,
+    "last_median": 21.0,
+    "last_worst": 37,
+    "never": 0,
+    "lowest_conversation": 19.5,
+    "highest_conversation": 23.5
+   },
+   "later": {
+    "median": 1077.0,
+    "worst": 1747,
+    "most": 1800,
+    "last_median": 1077.0,
+    "last_worst": 1747,
+    "never": 512,
+    "lowest_conversation": 909.5,
+    "highest_conversation": 1214.5
+   }
+  },
+  "whole/bursts/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13286,
+   "extra": 491.1,
+   "extra_max": 1159,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 22.0,
+    "worst": 40,
+    "most": 50,
+    "last_median": 22.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 20.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 64.0,
+    "worst": 103,
+    "most": 126,
+    "last_median": 64.0,
+    "last_worst": 103,
+    "never": 0,
+    "lowest_conversation": 53.0,
+    "highest_conversation": 68.0
+   }
+  },
+  "every50/bursts/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13182,
+   "extra": 41.2,
+   "extra_max": 1223,
+   "on_the_way": 20.8,
+   "today": {
+    "median": 20.0,
+    "worst": 37,
+    "most": 52,
+    "last_median": 20.0,
+    "last_worst": 37,
+    "never": 0,
+    "lowest_conversation": 18.5,
+    "highest_conversation": 22.5
+   },
+   "later": {
+    "median": 46.0,
+    "worst": 85,
+    "most": 129,
+    "last_median": 46.0,
+    "last_worst": 85,
+    "never": 0,
+    "lowest_conversation": 39.5,
+    "highest_conversation": 56.5
+   }
+  },
+  "pieces64/bursts/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13781,
+   "extra": 56.8,
+   "extra_max": 70,
+   "on_the_way": 20.8,
+   "today": {
+    "median": 21.0,
+    "worst": 37,
+    "most": 52,
+    "last_median": 21.0,
+    "last_worst": 37,
+    "never": 0,
+    "lowest_conversation": 19.5,
+    "highest_conversation": 23.5
+   },
+   "later": {
+    "median": 119.0,
+    "worst": 176,
+    "most": 202,
+    "last_median": 119.0,
+    "last_worst": 176,
+    "never": 0,
+    "lowest_conversation": 109.5,
+    "highest_conversation": 125.0
+   }
+  },
+  "whole/bursts/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13377,
+   "extra": 480.0,
+   "extra_max": 1159,
+   "on_the_way": 20.8,
+   "today": {
+    "median": 21.0,
+    "worst": 37,
+    "most": 52,
+    "last_median": 21.0,
+    "last_worst": 37,
+    "never": 0,
+    "lowest_conversation": 19.5,
+    "highest_conversation": 23.5
+   },
+   "later": {
+    "median": 59.5,
+    "worst": 98,
+    "most": 125,
+    "last_median": 59.5,
+    "last_worst": 98,
+    "never": 0,
+    "lowest_conversation": 54.0,
+    "highest_conversation": 68.0
+   }
+  },
+  "pieces128/bursts/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13479,
+   "extra": 102.9,
+   "extra_max": 135,
+   "on_the_way": 20.8,
+   "today": {
+    "median": 21.0,
+    "worst": 37,
+    "most": 52,
+    "last_median": 21.0,
+    "last_worst": 37,
+    "never": 0,
+    "lowest_conversation": 19.5,
+    "highest_conversation": 23.5
+   },
+   "later": {
+    "median": 90.0,
+    "worst": 143,
+    "most": 174,
+    "last_median": 90.0,
+    "last_worst": 143,
+    "never": 0,
+    "lowest_conversation": 84.0,
+    "highest_conversation": 95.5
+   }
+  },
+  "pieces32/bursts/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14180,
+   "extra": 31.2,
+   "extra_max": 38,
+   "on_the_way": 20.8,
+   "today": {
+    "median": 21.0,
+    "worst": 37,
+    "most": 52,
+    "last_median": 21.0,
+    "last_worst": 37,
+    "never": 0,
+    "lowest_conversation": 19.5,
+    "highest_conversation": 23.5
+   },
+   "later": {
+    "median": 192.0,
+    "worst": 267,
+    "most": 317,
+    "last_median": 192.0,
+    "last_worst": 267,
+    "never": 0,
+    "lowest_conversation": 165.0,
+    "highest_conversation": 202.5
+   }
+  },
+  "classical/bursts/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 80.8,
+   "today": {
+    "median": 21.0,
+    "worst": 40,
+    "most": 53,
+    "last_median": 21.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 18.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 1060.0,
+    "worst": 1750,
+    "most": 1799,
+    "last_median": 1060.0,
+    "last_worst": 1750,
+    "never": 512,
+    "lowest_conversation": 840.0,
+    "highest_conversation": 1152.0
+   }
+  },
+  "every50/bursts/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13305,
+   "extra": 44.2,
+   "extra_max": 1223,
+   "on_the_way": 80.8,
+   "today": {
+    "median": 20.5,
+    "worst": 40,
+    "most": 53,
+    "last_median": 21.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 17.0,
+    "highest_conversation": 23.5
+   },
+   "later": {
+    "median": 53.5,
+    "worst": 116,
+    "most": 183,
+    "last_median": 53.5,
+    "last_worst": 116,
+    "never": 0,
+    "lowest_conversation": 44.5,
+    "highest_conversation": 64.0
+   }
+  },
+  "whole/bursts/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13278,
+   "extra": 476.8,
+   "extra_max": 1159,
+   "on_the_way": 80.8,
+   "today": {
+    "median": 21.0,
+    "worst": 40,
+    "most": 53,
+    "last_median": 21.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 18.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 64.5,
+    "worst": 100,
+    "most": 127,
+    "last_median": 64.5,
+    "last_worst": 100,
+    "never": 0,
+    "lowest_conversation": 55.0,
+    "highest_conversation": 69.0
+   }
+  },
+  "pieces128/bursts/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13647,
+   "extra": 103.0,
+   "extra_max": 135,
+   "on_the_way": 80.8,
+   "today": {
+    "median": 21.0,
+    "worst": 40,
+    "most": 53,
+    "last_median": 21.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 18.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 96.0,
+    "worst": 155,
+    "most": 196,
+    "last_median": 96.0,
+    "last_worst": 155,
+    "never": 0,
+    "lowest_conversation": 88.5,
+    "highest_conversation": 109.5
+   }
+  },
+  "pieces64/bursts/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13779,
+   "extra": 57.2,
+   "extra_max": 70,
+   "on_the_way": 80.8,
+   "today": {
+    "median": 21.0,
+    "worst": 40,
+    "most": 53,
+    "last_median": 21.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 18.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 136.0,
+    "worst": 200,
+    "most": 231,
+    "last_median": 136.0,
+    "last_worst": 200,
+    "never": 0,
+    "lowest_conversation": 113.0,
+    "highest_conversation": 155.0
+   }
+  },
+  "pieces32/bursts/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14191,
+   "extra": 32.0,
+   "extra_max": 38,
+   "on_the_way": 80.8,
+   "today": {
+    "median": 21.0,
+    "worst": 40,
+    "most": 53,
+    "last_median": 21.0,
+    "last_worst": 40,
+    "never": 0,
+    "lowest_conversation": 18.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 206.5,
+    "worst": 298,
+    "most": 328,
+    "last_median": 206.5,
+    "last_worst": 298,
+    "never": 0,
+    "lowest_conversation": 179.0,
+    "highest_conversation": 223.0
+   }
+  },
+  "classical/bursts/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 205.6,
+   "today": {
+    "median": 23.0,
+    "worst": 46,
+    "most": 62,
+    "last_median": 23.0,
+    "last_worst": 46,
+    "never": 0,
+    "lowest_conversation": 20.5,
+    "highest_conversation": 25.0
+   },
+   "later": {
+    "median": 1082.0,
+    "worst": 1721,
+    "most": 1795,
+    "last_median": 1082.0,
+    "last_worst": 1721,
+    "never": 512,
+    "lowest_conversation": 980.0,
+    "highest_conversation": 1199.5
+   }
+  },
+  "every50/bursts/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13514,
+   "extra": 60.7,
+   "extra_max": 1224,
+   "on_the_way": 205.6,
+   "today": {
+    "median": 23.0,
+    "worst": 46,
+    "most": 62,
+    "last_median": 23.0,
+    "last_worst": 46,
+    "never": 0,
+    "lowest_conversation": 20.5,
+    "highest_conversation": 24.5
+   },
+   "later": {
+    "median": 101.0,
+    "worst": 226,
+    "most": 353,
+    "last_median": 102.0,
+    "last_worst": 226,
+    "never": 0,
+    "lowest_conversation": 83.5,
+    "highest_conversation": 131.5
+   }
+  },
+  "pieces32/bursts/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15287,
+   "extra": 32.7,
+   "extra_max": 39,
+   "on_the_way": 205.6,
+   "today": {
+    "median": 23.0,
+    "worst": 46,
+    "most": 62,
+    "last_median": 23.0,
+    "last_worst": 46,
+    "never": 0,
+    "lowest_conversation": 20.5,
+    "highest_conversation": 25.0
+   },
+   "later": {
+    "median": 307.0,
+    "worst": 431,
+    "most": 496,
+    "last_median": 307.0,
+    "last_worst": 431,
+    "never": 0,
+    "lowest_conversation": 274.5,
+    "highest_conversation": 356.0
+   }
+  },
+  "pieces64/bursts/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14160,
+   "extra": 57.6,
+   "extra_max": 71,
+   "on_the_way": 205.6,
+   "today": {
+    "median": 23.0,
+    "worst": 46,
+    "most": 62,
+    "last_median": 23.0,
+    "last_worst": 46,
+    "never": 0,
+    "lowest_conversation": 20.5,
+    "highest_conversation": 25.0
+   },
+   "later": {
+    "median": 180.5,
+    "worst": 265,
+    "most": 304,
+    "last_median": 181.0,
+    "last_worst": 265,
+    "never": 0,
+    "lowest_conversation": 153.0,
+    "highest_conversation": 203.0
+   }
+  },
+  "whole/bursts/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13227,
+   "extra": 484.2,
+   "extra_max": 1159,
+   "on_the_way": 205.6,
+   "today": {
+    "median": 23.0,
+    "worst": 46,
+    "most": 62,
+    "last_median": 23.0,
+    "last_worst": 46,
+    "never": 0,
+    "lowest_conversation": 20.5,
+    "highest_conversation": 25.0
+   },
+   "later": {
+    "median": 72.0,
+    "worst": 107,
+    "most": 152,
+    "last_median": 72.5,
+    "last_worst": 108,
+    "never": 0,
+    "lowest_conversation": 59.0,
+    "highest_conversation": 80.0
+   }
+  },
+  "pieces128/bursts/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13687,
+   "extra": 106.3,
+   "extra_max": 135,
+   "on_the_way": 205.6,
+   "today": {
+    "median": 23.0,
+    "worst": 46,
+    "most": 62,
+    "last_median": 23.0,
+    "last_worst": 46,
+    "never": 0,
+    "lowest_conversation": 20.5,
+    "highest_conversation": 25.0
+   },
+   "later": {
+    "median": 125.0,
+    "worst": 182,
+    "most": 212,
+    "last_median": 125.0,
+    "last_worst": 182,
+    "never": 0,
+    "lowest_conversation": 106.5,
+    "highest_conversation": 138.5
+   }
+  },
+  "every50/day_off/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13290,
+   "extra": 33.7,
+   "extra_max": 1223,
+   "on_the_way": 3.4,
+   "today": {
+    "median": 2.0,
+    "worst": 42,
+    "most": 52,
+    "last_median": 2.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 38.0,
+    "worst": 94,
+    "most": 100,
+    "last_median": 38.0,
+    "last_worst": 94,
+    "never": 0,
+    "lowest_conversation": 29.5,
+    "highest_conversation": 49.0
+   }
+  },
+  "classical/day_off/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 3.4,
+   "today": {
+    "median": 2.0,
+    "worst": 42,
+    "most": 52,
+    "last_median": 2.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 951.5,
+    "worst": 1724,
+    "most": 1796,
+    "last_median": 951.5,
+    "last_worst": 1724,
+    "never": 512,
+    "lowest_conversation": 795.0,
+    "highest_conversation": 1143.0
+   }
+  },
+  "pieces32/day_off/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14178,
+   "extra": 33.2,
+   "extra_max": 38,
+   "on_the_way": 3.4,
+   "today": {
+    "median": 2.0,
+    "worst": 42,
+    "most": 52,
+    "last_median": 2.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 182.0,
+    "worst": 252,
+    "most": 267,
+    "last_median": 182.0,
+    "last_worst": 252,
+    "never": 0,
+    "lowest_conversation": 159.0,
+    "highest_conversation": 201.0
+   }
+  },
+  "pieces64/day_off/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13646,
+   "extra": 56.6,
+   "extra_max": 70,
+   "on_the_way": 3.4,
+   "today": {
+    "median": 2.0,
+    "worst": 42,
+    "most": 52,
+    "last_median": 2.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 94.0,
+    "worst": 133,
+    "most": 138,
+    "last_median": 94.0,
+    "last_worst": 133,
+    "never": 0,
+    "lowest_conversation": 79.0,
+    "highest_conversation": 103.0
+   }
+  },
+  "pieces128/day_off/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13115,
+   "extra": 121.4,
+   "extra_max": 135,
+   "on_the_way": 3.4,
+   "today": {
+    "median": 2.0,
+    "worst": 42,
+    "most": 52,
+    "last_median": 2.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 41.0,
+    "worst": 89,
+    "most": 94,
+    "last_median": 41.0,
+    "last_worst": 89,
+    "never": 0,
+    "lowest_conversation": 36.0,
+    "highest_conversation": 51.0
+   }
+  },
+  "whole/day_off/0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13017,
+   "extra": 358.4,
+   "extra_max": 1160,
+   "on_the_way": 3.4,
+   "today": {
+    "median": 2.0,
+    "worst": 42,
+    "most": 52,
+    "last_median": 2.0,
+    "last_worst": 42,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 2.0
+   },
+   "later": {
+    "median": 7.0,
+    "worst": 52,
+    "most": 58,
+    "last_median": 7.0,
+    "last_worst": 52,
+    "never": 0,
+    "lowest_conversation": 6.0,
+    "highest_conversation": 8.0
+   }
+  },
+  "classical/day_off/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 25.9,
+   "today": {
+    "median": 2.0,
+    "worst": 47,
+    "most": 53,
+    "last_median": 2.0,
+    "last_worst": 48,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 3.0
+   },
+   "later": {
+    "median": 1070.0,
+    "worst": 1709,
+    "most": 1794,
+    "last_median": 1070.0,
+    "last_worst": 1709,
+    "never": 512,
+    "lowest_conversation": 854.0,
+    "highest_conversation": 1299.5
+   }
+  },
+  "every50/day_off/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13180,
+   "extra": 35.8,
+   "extra_max": 1223,
+   "on_the_way": 25.9,
+   "today": {
+    "median": 2.0,
+    "worst": 47,
+    "most": 53,
+    "last_median": 2.0,
+    "last_worst": 48,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 3.0
+   },
+   "later": {
+    "median": 41.0,
+    "worst": 94,
+    "most": 99,
+    "last_median": 41.0,
+    "last_worst": 94,
+    "never": 0,
+    "lowest_conversation": 35.0,
+    "highest_conversation": 49.5
+   }
+  },
+  "pieces64/day_off/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13489,
+   "extra": 57.7,
+   "extra_max": 70,
+   "on_the_way": 25.9,
+   "today": {
+    "median": 2.0,
+    "worst": 47,
+    "most": 53,
+    "last_median": 2.0,
+    "last_worst": 48,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 3.0
+   },
+   "later": {
+    "median": 103.0,
+    "worst": 136,
+    "most": 180,
+    "last_median": 103.0,
+    "last_worst": 136,
+    "never": 0,
+    "lowest_conversation": 89.0,
+    "highest_conversation": 114.0
+   }
+  },
+  "pieces32/day_off/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14162,
+   "extra": 32.4,
+   "extra_max": 38,
+   "on_the_way": 25.9,
+   "today": {
+    "median": 2.0,
+    "worst": 47,
+    "most": 53,
+    "last_median": 2.0,
+    "last_worst": 48,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 3.0
+   },
+   "later": {
+    "median": 197.0,
+    "worst": 258,
+    "most": 269,
+    "last_median": 197.0,
+    "last_worst": 258,
+    "never": 0,
+    "lowest_conversation": 177.0,
+    "highest_conversation": 208.5
+   }
+  },
+  "pieces128/day_off/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13248,
+   "extra": 113.3,
+   "extra_max": 135,
+   "on_the_way": 25.9,
+   "today": {
+    "median": 2.0,
+    "worst": 47,
+    "most": 53,
+    "last_median": 2.0,
+    "last_worst": 48,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 3.0
+   },
+   "later": {
+    "median": 48.0,
+    "worst": 93,
+    "most": 103,
+    "last_median": 48.0,
+    "last_worst": 93,
+    "never": 0,
+    "lowest_conversation": 42.0,
+    "highest_conversation": 67.5
+   }
+  },
+  "whole/day_off/0.05": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13069,
+   "extra": 500.7,
+   "extra_max": 1160,
+   "on_the_way": 25.9,
+   "today": {
+    "median": 2.0,
+    "worst": 47,
+    "most": 53,
+    "last_median": 2.0,
+    "last_worst": 48,
+    "never": 0,
+    "lowest_conversation": 2.0,
+    "highest_conversation": 3.0
+   },
+   "later": {
+    "median": 7.0,
+    "worst": 56,
+    "most": 62,
+    "last_median": 7.0,
+    "last_worst": 56,
+    "never": 0,
+    "lowest_conversation": 6.0,
+    "highest_conversation": 10.0
+   }
+  },
+  "every50/day_off/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13239,
+   "extra": 41.5,
+   "extra_max": 1223,
+   "on_the_way": 84.5,
+   "today": {
+    "median": 4.0,
+    "worst": 49,
+    "most": 58,
+    "last_median": 4.0,
+    "last_worst": 50,
+    "never": 0,
+    "lowest_conversation": 2.5,
+    "highest_conversation": 4.5
+   },
+   "later": {
+    "median": 42.0,
+    "worst": 87,
+    "most": 98,
+    "last_median": 42.0,
+    "last_worst": 89,
+    "never": 0,
+    "lowest_conversation": 23.5,
+    "highest_conversation": 50.0
+   }
+  },
+  "classical/day_off/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 84.5,
+   "today": {
+    "median": 4.0,
+    "worst": 49,
+    "most": 58,
+    "last_median": 4.0,
+    "last_worst": 50,
+    "never": 0,
+    "lowest_conversation": 3.0,
+    "highest_conversation": 5.0
+   },
+   "later": {
+    "median": 1059.5,
+    "worst": 1751,
+    "most": 1800,
+    "last_median": 1059.5,
+    "last_worst": 1751,
+    "never": 512,
+    "lowest_conversation": 878.5,
+    "highest_conversation": 1203.5
+   }
+  },
+  "pieces64/day_off/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13728,
+   "extra": 59.7,
+   "extra_max": 70,
+   "on_the_way": 84.5,
+   "today": {
+    "median": 4.0,
+    "worst": 49,
+    "most": 58,
+    "last_median": 4.0,
+    "last_worst": 50,
+    "never": 0,
+    "lowest_conversation": 3.0,
+    "highest_conversation": 5.0
+   },
+   "later": {
+    "median": 116.0,
+    "worst": 170,
+    "most": 212,
+    "last_median": 116.0,
+    "last_worst": 170,
+    "never": 0,
+    "lowest_conversation": 112.0,
+    "highest_conversation": 121.0
+   }
+  },
+  "pieces32/day_off/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14576,
+   "extra": 31.5,
+   "extra_max": 39,
+   "on_the_way": 84.5,
+   "today": {
+    "median": 4.0,
+    "worst": 49,
+    "most": 58,
+    "last_median": 4.0,
+    "last_worst": 50,
+    "never": 0,
+    "lowest_conversation": 3.0,
+    "highest_conversation": 5.0
+   },
+   "later": {
+    "median": 224.0,
+    "worst": 300,
+    "most": 373,
+    "last_median": 225.0,
+    "last_worst": 300,
+    "never": 0,
+    "lowest_conversation": 202.5,
+    "highest_conversation": 237.0
+   }
+  },
+  "whole/day_off/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13184,
+   "extra": 483.0,
+   "extra_max": 1160,
+   "on_the_way": 84.5,
+   "today": {
+    "median": 4.0,
+    "worst": 49,
+    "most": 58,
+    "last_median": 4.0,
+    "last_worst": 50,
+    "never": 0,
+    "lowest_conversation": 3.0,
+    "highest_conversation": 5.0
+   },
+   "later": {
+    "median": 12.0,
+    "worst": 59,
+    "most": 70,
+    "last_median": 12.0,
+    "last_worst": 59,
+    "never": 0,
+    "lowest_conversation": 11.0,
+    "highest_conversation": 16.0
+   }
+  },
+  "pieces128/day_off/0.2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13395,
+   "extra": 113.3,
+   "extra_max": 135,
+   "on_the_way": 84.5,
+   "today": {
+    "median": 4.0,
+    "worst": 49,
+    "most": 58,
+    "last_median": 4.0,
+    "last_worst": 50,
+    "never": 0,
+    "lowest_conversation": 3.0,
+    "highest_conversation": 5.0
+   },
+   "later": {
+    "median": 64.0,
+    "worst": 103,
+    "most": 125,
+    "last_median": 64.0,
+    "last_worst": 103,
+    "never": 0,
+    "lowest_conversation": 54.5,
+    "highest_conversation": 79.0
+   }
+  },
+  "every50/day_off/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13336,
+   "extra": 70.1,
+   "extra_max": 1223,
+   "on_the_way": 216.8,
+   "today": {
+    "median": 8.0,
+    "worst": 53,
+    "most": 69,
+    "last_median": 9.0,
+    "last_worst": 54,
+    "never": 0,
+    "lowest_conversation": 6.0,
+    "highest_conversation": 25.5
+   },
+   "later": {
+    "median": 56.0,
+    "worst": 113,
+    "most": 189,
+    "last_median": 57.0,
+    "last_worst": 114,
+    "never": 0,
+    "lowest_conversation": 41.0,
+    "highest_conversation": 66.0
+   }
+  },
+  "classical/day_off/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15200,
+   "extra": 0.0,
+   "extra_max": 0,
+   "on_the_way": 216.8,
+   "today": {
+    "median": 8.0,
+    "worst": 53,
+    "most": 69,
+    "last_median": 9.5,
+    "last_worst": 54,
+    "never": 0,
+    "lowest_conversation": 6.5,
+    "highest_conversation": 25.5
+   },
+   "later": {
+    "median": 1041.5,
+    "worst": 1713,
+    "most": 1800,
+    "last_median": 1041.5,
+    "last_worst": 1713,
+    "never": 512,
+    "lowest_conversation": 817.5,
+    "highest_conversation": 1215.5
+   }
+  },
+  "pieces64/day_off/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14184,
+   "extra": 56.7,
+   "extra_max": 71,
+   "on_the_way": 216.8,
+   "today": {
+    "median": 8.0,
+    "worst": 53,
+    "most": 69,
+    "last_median": 9.5,
+    "last_worst": 54,
+    "never": 0,
+    "lowest_conversation": 6.5,
+    "highest_conversation": 25.5
+   },
+   "later": {
+    "median": 207.0,
+    "worst": 281,
+    "most": 344,
+    "last_median": 207.0,
+    "last_worst": 283,
+    "never": 0,
+    "lowest_conversation": 182.0,
+    "highest_conversation": 216.0
+   }
+  },
+  "pieces32/day_off/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15630,
+   "extra": 30.6,
+   "extra_max": 40,
+   "on_the_way": 216.8,
+   "today": {
+    "median": 8.0,
+    "worst": 53,
+    "most": 69,
+    "last_median": 9.5,
+    "last_worst": 54,
+    "never": 0,
+    "lowest_conversation": 6.5,
+    "highest_conversation": 25.5
+   },
+   "later": {
+    "median": 364.0,
+    "worst": 503,
+    "most": 574,
+    "last_median": 365.0,
+    "last_worst": 503,
+    "never": 0,
+    "lowest_conversation": 326.0,
+    "highest_conversation": 419.5
+   }
+  },
+  "whole/day_off/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13101,
+   "extra": 509.1,
+   "extra_max": 1159,
+   "on_the_way": 216.8,
+   "today": {
+    "median": 8.0,
+    "worst": 53,
+    "most": 69,
+    "last_median": 9.5,
+    "last_worst": 54,
+    "never": 0,
+    "lowest_conversation": 6.5,
+    "highest_conversation": 25.5
+   },
+   "later": {
+    "median": 32.0,
+    "worst": 75,
+    "most": 95,
+    "last_median": 33.0,
+    "last_worst": 77,
+    "never": 0,
+    "lowest_conversation": 25.0,
+    "highest_conversation": 50.5
+   }
+  },
+  "pieces128/day_off/0.5": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13475,
+   "extra": 109.2,
+   "extra_max": 135,
+   "on_the_way": 216.8,
+   "today": {
+    "median": 8.0,
+    "worst": 53,
+    "most": 69,
+    "last_median": 9.5,
+    "last_worst": 54,
+    "never": 0,
+    "lowest_conversation": 6.5,
+    "highest_conversation": 25.5
+   },
+   "later": {
+    "median": 116.0,
+    "worst": 161,
+    "most": 217,
+    "last_median": 118.0,
+    "last_worst": 163,
+    "never": 0,
+    "lowest_conversation": 102.5,
+    "highest_conversation": 123.0
+   }
+  }
+ },
+ "delay": {
+  "2": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13875,
+   "extra": 32.1,
+   "extra_max": 38,
+   "on_the_way": 1.0,
+   "today": {
+    "median": 6.0,
+    "worst": 13,
+    "most": 17,
+    "last_median": 7.0,
+    "last_worst": 14,
+    "never": 0,
+    "lowest_conversation": 5.0,
+    "highest_conversation": 7.0
+   },
+   "later": {
+    "median": 149.0,
+    "worst": 199,
+    "most": 224,
+    "last_median": 150.0,
+    "last_worst": 200,
+    "never": 0,
+    "lowest_conversation": 138.5,
+    "highest_conversation": 165.0
+   }
+  },
+  "0": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 13848,
+   "extra": 32.7,
+   "extra_max": 38,
+   "on_the_way": 0.0,
+   "today": {
+    "median": 4.0,
+    "worst": 9,
+    "most": 18,
+    "last_median": 4.0,
+    "last_worst": 9,
+    "never": 0,
+    "lowest_conversation": 3.0,
+    "highest_conversation": 4.5
+   },
+   "later": {
+    "median": 137.0,
+    "worst": 178,
+    "most": 196,
+    "last_median": 137.0,
+    "last_worst": 178,
+    "never": 0,
+    "lowest_conversation": 129.0,
+    "highest_conversation": 143.5
+   }
+  },
+  "10": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 14164,
+   "extra": 31.2,
+   "extra_max": 38,
+   "on_the_way": 5.1,
+   "today": {
+    "median": 11.0,
+    "worst": 23,
+    "most": 43,
+    "last_median": 13.0,
+    "last_worst": 26,
+    "never": 0,
+    "lowest_conversation": 9.0,
+    "highest_conversation": 13.0
+   },
+   "later": {
+    "median": 192.0,
+    "worst": 257,
+    "most": 291,
+    "last_median": 193.0,
+    "last_worst": 259,
+    "never": 0,
+    "lowest_conversation": 179.5,
+    "highest_conversation": 200.0
+   }
+  },
+  "50": {
+   "conversations": 8,
+   "thefts": 512,
+   "messages": 15391,
+   "extra": 30.5,
+   "extra_max": 39,
+   "on_the_way": 24.8,
+   "today": {
+    "median": 21.0,
+    "worst": 44,
+    "most": 66,
+    "last_median": 27.0,
+    "last_worst": 52,
+    "never": 0,
+    "lowest_conversation": 18.0,
+    "highest_conversation": 24.0
+   },
+   "later": {
+    "median": 307.0,
+    "worst": 424,
+    "most": 506,
+    "last_median": 312.5,
+    "last_worst": 431,
+    "never": 0,
+    "lowest_conversation": 288.0,
+    "highest_conversation": 329.0
+   }
+  }
+ },
+ "checker": {
+  "conversations": 800,
+  "messages": 1412202,
+  "thefts": 51200,
+  "checked": 137127484,
+  "disagree": 0,
+  "past_readable": 0,
+  "wrong_text": 0,
+  "refused": 0
+ },
+ "soak": {
+  "conversations": 100000,
+  "messages": 5504857,
+  "read": 5216795,
+  "epochs": 118265,
+  "wrong_text": 0,
+  "refused": 0,
+  "different_keys": 0,
+  "stuck": 0,
+  "altered": 18123,
+  "altered_missed": 0,
+  "slowest_finish": 88
+ },
+ "real": {
+  "conversations": 2000,
+  "messages": 110562,
+  "read": 104714,
+  "epochs": 2380,
+  "wrong_text": 0,
+  "refused": 0,
+  "different_keys": 0,
+  "stuck": 0,
+  "altered": 383,
+  "altered_missed": 0,
+  "slowest_finish": 88
+ },
+ "kem": {
+  "trials": 10000,
+  "keys_equal": 10000,
+  "they_open_ours": 10000,
+  "we_open_theirs": 10000,
+  "damaged_equal": 10000
+ },
+ "same": {
+  "conversations": 12,
+  "equal": 12
+ },
+ "cpu_minutes": 116,
+ "demo": {
+  "messages": 260,
+  "fate": {
+   "sent": 227,
+   "late": 15,
+   "lost": 18
+  },
+  "all_read": true,
+  "epochs": 2,
+  "bytes_recorded": 31381,
+  "leaks": [],
+  "control_found": true,
+  "copied_before_message": 88,
+  "theft": {
+   "copy": {
+    "readable_later": 2,
+    "last": 2,
+    "tried_later": 173,
+    "old": 0,
+    "on_the_way": 2,
+    "right_text": true
+   },
+   "copy_and_quantum": {
+    "readable_later": 101,
+    "last": 101,
+    "tried_later": 173,
+    "old": 0,
+    "on_the_way": 2,
+    "right_text": true
+   }
+  },
+  "seconds": 16.5,
+  "good": true
+ },
+ "tests": {
+  "passed": 51,
+  "failed": 7,
+  "skipped": 4
+ }
+}

@@ -42,8 +42,8 @@ def make(s):
     return storykit.story(
         title="The Key That Keeps Changing",
         cast=[(ana, "Ana", "She writes notes to Bo.", "Alice, one phone"), (bo, "Bo", "He writes back.", "Bob, the other phone"),
-              (little_keys(), "The little keys", "Each note gets a new one.", "The message ratchet"),
-              (d.g(0, 0, .9, super_key()), "The super key", "It makes the little keys fresh.", "The ML-KEM-768 ratchet"),
+              (d.g(0, -14, .8, little_keys()), "The little keys", "Each note gets a new one.", "The message ratchet"),
+              (d.g(0, 0, .8, super_key()), "The super key", "It makes the little keys fresh.", "The ML-KEM-768 ratchet"),
               (puzzle(), "Puzzle pieces", "The super key, cut up small.", "32-byte pieces, with spares"),
               (rocky, "Rocky", "He copies keys, just once.", "An attacker who steals one phone's state")],
         nodes={"ana": (0, 0, 1, ana, .5, "Ana", "Chat script: Alice"), "little": (1, 0, 1, little_keys(), .62, "Little keys", "Message ratchet"),

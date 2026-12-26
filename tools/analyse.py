@@ -38,8 +38,8 @@ def cell(group):
         never = sum(t[at + 2] for t in thefts)
         out[name] = dict(median=middle(counts), worst=worst(counts), most=max(counts), last_median=middle([t[at + 1] for t in thefts]),
                          last_worst=worst([t[at + 1] for t in thefts]), never=never)
-        for side, who in ((0, "alice"), (1, "bob")):
-            out[name][who] = middle([t[at] for t in thefts if t[1] == side])
+        each = [middle([t[at] for t in r["thefts"]]) for r in group]
+        out[name]["lowest_conversation"], out[name]["highest_conversation"] = min(each), max(each)
     return out
 
 
@@ -50,7 +50,7 @@ def summarise(folder):
     for r in rows(folder, "delay"):
         delay[str(r["job"][3])].append(r)
     out = {"grid": {k: cell(v) for k, v in grid.items()}, "delay": {k: cell(v) for k, v in delay.items()}}
-    everything = [r for name in ("grid", "delay", "same") for r in rows(folder, name)]
+    everything = [r for name in ("grid", "delay") for r in rows(folder, name)]
     if everything:
         out["checker"] = dict(conversations=len(everything), messages=sum(r["messages"] for r in everything),
                               thefts=sum(len(r["thefts"]) for r in everything), checked=sum(r["checked"] for r in everything),

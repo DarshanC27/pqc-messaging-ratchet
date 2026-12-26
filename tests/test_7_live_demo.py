@@ -50,7 +50,7 @@ class LiveDemo(unittest.TestCase):
     def test_the_three_containers(self):
         result = json.loads((LIVE / "result.json").read_text())
         self.assertTrue(result["good"], result)
-        self.assertEqual(result, {**check.check(LIVE), "good": True})
+        self.assertEqual(result, {**check.check(LIVE), "good": True, "recovered": result["recovered"]})
 
 
 if __name__ == "__main__":

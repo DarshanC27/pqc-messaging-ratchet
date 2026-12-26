@@ -66,7 +66,9 @@ class SavedRuns(unittest.TestCase):
         path = RESULTS / "demo.json"
         if not path.exists():
             self.skipTest("no saved demo")
-        self.assertTrue(json.loads(path.read_text())["good"])
+        demo = json.loads(path.read_text())
+        self.assertTrue(demo["good"])
+        self.assertTrue(demo["recovered"])  # both thieves were shut out before the end
 
 
 if __name__ == "__main__":

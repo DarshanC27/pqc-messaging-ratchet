@@ -24,9 +24,12 @@ class MessageRatchet(unittest.TestCase):
             self.assertEqual(kdf.hkdf(salt, key, info, length), HKDF(hashes.SHA256(), length, salt, info).derive(key))
 
     def test_x25519_agrees_with_rfc_7748(self):
-        alice = bytes.fromhex("77076d0a7318a57d3c16c17251b26645df4c2f92ebc0992ac177fba51db92c2a")
+        """The test vector of section 6.1."""
+        alice = bytes.fromhex("77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a")
         bob = bytes.fromhex("5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb")
         shared = "4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742"
+        self.assertEqual(x25519.public(alice).hex(), "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a")
+        self.assertEqual(x25519.public(bob).hex(), "de9edb7d7b7dc1b4d35b61c2ece435373f8343c85b78674dadfc7e146f882b4f")
         self.assertEqual(x25519.shared(alice, x25519.public(bob)).hex(), shared)
         self.assertEqual(x25519.shared(bob, x25519.public(alice)).hex(), shared)
 

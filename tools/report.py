@@ -26,9 +26,12 @@ SHORT = {"every50": "Whole key every 50", "pieces32": "32-byte pieces", "pieces6
 percent = lambda loss: f"{loss:.0%}"
 
 
+def whole_number(value):
+    return int(value + 0.5)  # half values are rounded up
+
+
 def n(value):
-    """A count for a sentence: half values are rounded up."""
-    return num(int(value + 0.5))
+    return num(whole_number(value))
 
 
 def both(cell):
@@ -43,6 +46,10 @@ class Facts:
         p32, p128, whole, fifty, slow = self.at("pieces32"), self.at("pieces128"), self.at("whole"), self.at("every50"), self.at("pieces32", "ninety")
         later = lambda c: c["later"]
         self.thefts = s["checker"]["thefts"]
+        self.group = f"{p32['conversations']} conversations"
+        self.spread = ("Thefts within one conversation are related, so small differences between entries mean nothing. For 32-byte pieces, taking turns without losses, "
+                       f"the medians of the single conversations lie between {n(later(p32)['lowest_conversation'])} and {n(later(p32)['highest_conversation'])}. When one side sends 90%, "
+                       f"they lie between {n(later(slow)['lowest_conversation'])} and {n(later(slow)['highest_conversation'])}.")
         self.answer = (
             f"With 32-byte pieces, two people who take turns and no losses, a thief who copied one phone's keys, recorded all traffic and later "
             f"gets a quantum computer can read a median of {n(later(p32)['median'])} later messages ({n(later(p32)['worst'])} or more in the worst 5% of thefts). "
@@ -110,13 +117,13 @@ class Facts:
         return out
 
 
-METHOD = [
+METHOD = lambda f: [
     "Alice and Bob each run two ratchets, as in Signal's Triple Ratchet. The message ratchet uses X25519 and gives every message its own key. The KEM ratchet makes a new "
     "ML-KEM-768 secret over many messages: the key and the ciphertext are cut into pieces with spare pieces, and any sufficient set of pieces rebuilds them. A message needs one key from each ratchet.",
     "A simulator plays conversations with four chat patterns over a network that loses, delays and reorders messages. At 32 moments in each conversation it copies the whole state of one phone, and then of the other. "
     "The exposure checker gets that copy and the recording of all traffic, makes every key it can, and tries to decrypt every message. "
     "There are two thieves. One has only the copy and the recording. The other also has a quantum computer later, which the simulator plays by handing over the private key behind every X25519 public key in the recording.",
-    "Every table entry comes from 8 conversations and 512 thefts. Thefts within one conversation are related, so the entries are good to a few messages, not exact. "
+    f"Every table entry comes from {f.group} and {num(f.at('pieces32')['thefts'])} thefts. {f.spread} "
     "Most conversations use a quick stand-in for ML-KEM with the same sizes and the same interface. Real ML-KEM-768 is used in its own runs, listed above, and gives the same counts.",
 ]
 LIMITS = [
@@ -138,17 +145,18 @@ def results_page(f):
                (num(s["checker"]["past_readable"]), "earlier messages opened", f"In {num(f.thefts)} thefts, among messages the phone had already sent or read."),
                (num(s["soak"]["stuck"]), "conversations stuck", f"Out of {num(s['soak']['conversations'])} random ones, with losses, delays and altered messages.")]),
         section("Smaller pieces add fewer bytes and leave more messages readable",
-                bars([(SHORT[d], [at(d)["later"]["median"], at(d)["later"]["worst"]]) for d in PQ], ("Median", "Worst 5%: this many or more"), digits=0),
-                f"Sending the whole key once every 50 messages recovers sooner than 32-byte pieces at a similar average cost. The price is that single messages grow by up to {num(at('every50')['extra_max'])} bytes, "
+                bars([(SHORT[d], [whole_number(at(d)["later"]["median"]), at(d)["later"]["worst"]]) for d in PQ], ("Median", "Worst 5%: this many or more")),
+                f"Sending the whole key once every 50 messages recovers sooner than 32-byte pieces, and adds {num(at('every50')['extra'], 0)} instead of {num(p32['extra'], 0)} bytes to an average message. "
+                f"The price is that single messages grow by up to {num(at('every50')['extra_max'])} bytes, "
                 f"which a network or a watching stranger can notice. With 32-byte pieces no message grows by more than {num(p32['extra_max'])} bytes.",
                 table(*f.bytes_table()),
                 note="Later messages that the copied keys open. Taking turns, no losses, thief with a quantum computer."),
         section(f"A one-sided chat takes {num(ninety, 1)} times as long to recover",
-                bars([(PATTERNS[p], [at(d, p)["later"]["median"] for d in PQ]) for p in PATTERNS], [SHORT[d] for d in PQ], digits=0),
+                bars([(PATTERNS[p], [whole_number(at(d, p)["later"]["median"]) for d in PQ]) for p in PATTERNS], [SHORT[d] for d in PQ]),
                 "Recovery needs messages in both directions. When one side is silent, pieces travel one way only and the exchange has to wait.",
                 note="Median of later messages readable, no losses, thief with a quantum computer."),
         section(f"Losing half of all messages makes recovery {num(half, 1)} times as long with 32-byte pieces",
-                lines([percent(loss) for loss in LOSSES], {SHORT[d]: [at(d, "turns", loss)["later"]["median"] for loss in LOSSES] for d in PQ}, "Messages lost", "Later messages readable, median", digits=0),
+                lines([percent(loss) for loss in LOSSES], {SHORT[d]: [whole_number(at(d, "turns", loss)["later"]["median"]) for loss in LOSSES] for d in PQ}, "Messages lost", "Later messages readable, median"),
                 "No single piece matters: spare pieces replace lost ones, so losses slow the exchange down but never stop it.",
                 note="Taking turns, thief with a quantum computer."),
         section("All chat patterns, losses and piece sizes", table(*f.big_table()),
@@ -163,12 +171,14 @@ def results_page(f):
                 note="Earlier messages, lost or still on their way, that the copy opened. Average for each theft, 32-byte pieces."),
     ]
     if s["delay"]:
-        parts.append(section("Delay alone changes less than who is writing", table(*f.delay_table()), note="32-byte pieces, a random sender for every message, no losses."))
+        shortest, *_, longest = sorted(s["delay"], key=float)
+        slower = s["delay"][longest]["later"]["median"] / s["delay"][shortest]["later"]["median"]
+        parts.append(section(f"With an average delay of {num(float(longest))} messages, recovery takes {num(slower, 1)} times as long", table(*f.delay_table()), note="32-byte pieces, a random sender for every message, no losses."))
     parts += [
         section("Every check passed" if all(ok for *_, ok in checks) else "Some checks did not pass",
                 grid(["Size of the check", "Result"], [(what, [("info", size), ("good" if ok else "bad", result)]) for what, size, result, ok in checks], "Check"),
                 "The checker itself is tested by breaking things on purpose. With recovery turned off it opens every later message. With a new secret that is made but not mixed in, it opens them too, although Alice and Bob notice nothing."),
-        section("How it was measured", *METHOD),
+        section("How it was measured", *METHOD(f)),
         section("Limits", *LIMITS),
     ]
     if "demo" in s:
@@ -227,7 +237,7 @@ def main():
         checks = markdown(["Check", "Size", "Result"], [[a, b, c] for a, b, c, _ in f.checks()]).replace("---:", "---")
         tests = "\n".join([f"`python run.py tests`: {', '.join(f'{v} {k}' for k, v in s.get('tests', {}).items())}. The list is in [results/tests.txt](results/tests.txt)."])
         fill(ROOT / "README.md", {"found": "\n".join(f"- {x}" for x in f.found), "tests": tests})
-        fill(ROOT / "REPORT.md", {"answer": f.answer, "bytes": markdown(*f.bytes_table()), "later": markdown(*f.big_table()), "today": markdown(*f.today_table()),
+        fill(ROOT / "REPORT.md", {"answer": f.answer, "bytes": markdown(*f.bytes_table()), "later": markdown(*f.big_table()), "spread": f"Each combination has {f.group} and {num(f.at('pieces32')['thefts'])} thefts. {f.spread}", "today": markdown(*f.today_table()),
                                   "waiting": markdown(*f.waiting_table()), "delay": markdown(*f.delay_table()), "checks": checks, "tests": tests})
     print("Wrote the pages" + (" and the documents" if options.out == "." else "") + f" from {options.results}/")
 

@@ -7,7 +7,7 @@
  },
  "all_read": true,
  "epochs": 2,
- "bytes_recorded": 31381,
+ "bytes_recorded": 31276,
  "leaks": [],
  "control_found": true,
  "copied_before_message": 88,
@@ -17,18 +17,19 @@
    "last": 2,
    "tried_later": 173,
    "old": 0,
-   "on_the_way": 2,
+   "on_the_way": 1,
    "right_text": true
   },
   "copy_and_quantum": {
-   "readable_later": 101,
-   "last": 101,
+   "readable_later": 106,
+   "last": 106,
    "tried_later": 173,
    "old": 0,
-   "on_the_way": 2,
+   "on_the_way": 1,
    "right_text": true
   }
  },
- "seconds": 16.5,
+ "seconds": 16.3,
+ "recovered": true,
  "good": true
 }

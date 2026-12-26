@@ -51,6 +51,14 @@ class BothRatchets(unittest.TestCase):
         with self.assertRaises(Rejected):
             triple.decrypt(side[1], say(side, 0, b"text", rng)._replace(pq=say(pair()[0], 0, b"text", rng).pq), bytes(32))
 
+    def test_a_key_of_zeros_in_the_header_is_refused(self):
+        """X25519 with this key always gives zeros, so the "secret" would be known to everybody."""
+        for design in (Design(None), Design(kem=FAST)):
+            side, rng = pair(design)
+            packet = say(side, 0, b"text", rng)
+            with self.assertRaises(Rejected):
+                triple.decrypt(side[1], packet._replace(ec=packet.ec._replace(key=bytes(32))), bytes(32))
+
     def test_random_bytes_never_crash_the_reader(self):
         side, rng = pair()
         real = [wire.encode(say(side, 0, b"text", rng)) for _ in range(5)]

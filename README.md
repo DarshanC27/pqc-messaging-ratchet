@@ -15,6 +15,10 @@ This is a study model of a messaging ratchet that mixes fresh ML-KEM-768 secrets
 The thief here copies one phone's keys once, records all traffic, and later gets a quantum computer that breaks X25519. All numbers come from saved simulation runs.
 
 <!-- saved: found -->
+- **Smaller pieces mean a longer wait.** Taking turns, without losses, the copied keys opened a median of 123 later messages with 32-byte pieces, 66 with 64-byte pieces, 33 with 128-byte pieces and 5 with the whole key in every message. The pieces add 33, 60, 116 and 480 bytes to an average message.
+- **The chat pattern matters as much as the piece size.** If one side sends 90% of the messages, 32-byte pieces leave 564 later messages readable instead of 123. Losing half of all messages makes it 267.
+- **Pieces are for keeping every message small, not for speed.** Sending the whole key once every 50 messages recovered after a median of 25 messages at 48 bytes per message on average, but single messages grew by up to 1,223 bytes. With 32-byte pieces no message grew by more than 38 bytes.
+- **X25519 alone never recovers from this thief.** In all 8,192 thefts without ML-KEM, every later message stayed readable. A thief without a quantum computer was shut out after a median of 2 messages when both sides take turns.
 <!-- end -->
 
 ## Run it
@@ -50,6 +54,7 @@ The ML-KEM key pair is used in an unusual way: the ciphertext is made in two ste
 ## Tests
 
 <!-- saved: tests -->
+`python run.py tests`: 51 passed, 7 failed, 4 skipped. The list is in [results/tests.txt](results/tests.txt).
 <!-- end -->
 
 - Both sides derived the same keys in 100,000 random conversations, and none got stuck. Those used a quick stand-in for ML-KEM with the same sizes. Another set used real ML-KEM-768.

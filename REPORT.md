@@ -9,6 +9,7 @@ After a one-time copy of one side's keys, how many later messages are readable, 
 ## Short answer
 
 <!-- saved: answer -->
+With 32-byte pieces, two people who take turns and no losses, a thief who copied one phone's keys, recorded all traffic and later gets a quantum computer can read a median of 123 later messages (166 or more in the worst 5% of thefts). It is 33 with 128-byte pieces, and 564 with 32-byte pieces if one side sends 90% of the messages. No message that the copied phone had already sent or read was readable in any of 51,200 simulated thefts.
 <!-- end -->
 
 ## Method
@@ -26,7 +27,11 @@ After a one-time copy of one side's keys, how many later messages are readable, 
 
 **How the checker is checked.** For every message, the simulator separately works out from the times of the key changes whether the copy should open it. The two answers are compared for every message and theft. With recovery turned off, everything after the copy must be readable.
 
-**Size.** Each combination has 8 conversations with 64 thefts each, so 512 thefts. Thefts within one conversation are related, so the entries are good to a few messages, not exact.
+**Size.**
+
+<!-- saved: spread -->
+Each combination has 8 conversations and 512 thefts. Thefts within one conversation are related, so small differences between entries mean nothing. For 32-byte pieces, taking turns without losses, the medians of the single conversations lie between 113 and 141. When one side sends 90%, they lie between 479 and 661.
+<!-- end -->
 
 **Two kinds of runs.** Real ML-KEM-768 in Python is slow. The large runs use a stand-in made from X25519, with the same sizes, the same steps and no protection against a quantum computer. Real ML-KEM-768 runs are listed separately below. A set of conversations was run with both, and the counts were compared.
 
@@ -37,15 +42,41 @@ After a one-time copy of one side's keys, how many later messages are readable, 
 Taking turns, no losses, thief with a quantum computer.
 
 <!-- saved: bytes -->
+| Design | Average bytes added to a message | Largest addition to one message | Median of later messages read | Worst 5% |
+|---|---:|---:|---:|---:|
+| X25519 only | 0 | 0 | all | all |
+| Whole key every 50 messages | 48 | 1,223 | 25 | 49 |
+| 32-byte pieces | 33 | 38 | 123 | 166 |
+| 64-byte pieces | 60 | 70 | 66 | 85 |
+| 128-byte pieces | 116 | 135 | 33 | 42 |
+| Whole key every message | 480 | 1,160 | 5 | 8 |
 <!-- end -->
 
-Small pieces keep every message small, and that is their purpose. For recovery alone, the whole key every 50 messages does better at a similar average cost, but some messages grow by more than a kilobyte. A network may then split them, and somebody who watches the traffic can see them.
+Small pieces keep every message small, and that is their purpose. For recovery alone, the whole key every 50 messages does better. It costs somewhat more on average, and some messages grow by more than a kilobyte. A network may then split them, and somebody who watches the traffic can see them.
 
 ### Chat pattern, loss and piece size
 
 Median of later messages that the copied keys open. In brackets: the worst 5% read this many or more. Thief with a quantum computer.
 
 <!-- saved: later -->
+| Chat pattern | Lost | Whole key every 50 | 32-byte pieces | 64-byte pieces | 128-byte pieces | Whole key every message |
+|---|---:|---:|---:|---:|---:|---:|
+| Taking turns | 0% | 25 (49) | 123 (166) | 66 (85) | 33 (42) | 5 (8) |
+| Taking turns | 5% | 29 (51) | 136 (176) | 67 (91) | 37 (46) | 6 (10) |
+| Taking turns | 20% | 32 (59) | 164 (214) | 82 (111) | 44 (61) | 9 (16) |
+| Taking turns | 50% | 44 (82) | 267 (370) | 147 (209) | 81 (116) | 18 (36) |
+| One side sends 90% | 0% | 37 (77) | 564 (762) | 282 (427) | 161 (246) | 37 (75) |
+| One side sends 90% | 5% | 39 (81) | 593 (811) | 298 (446) | 161 (266) | 33 (77) |
+| One side sends 90% | 20% | 48 (104) | 668 (1,003) | 364 (534) | 194 (319) | 48 (94) |
+| One side sends 90% | 50% | 82 (203) | 1,086 (1,457) | 553 (768) | 307 (462) | 67 (145) |
+| Bursts | 0% | 45 (82) | 176 (246) | 116 (167) | 86 (134) | 64 (103) |
+| Bursts | 5% | 46 (85) | 192 (267) | 119 (176) | 90 (143) | 60 (98) |
+| Bursts | 20% | 54 (116) | 207 (298) | 136 (200) | 96 (155) | 65 (100) |
+| Bursts | 50% | 101 (226) | 307 (431) | 181 (265) | 125 (182) | 72 (107) |
+| One phone off for a day | 0% | 38 (94) | 182 (252) | 94 (133) | 41 (89) | 7 (52) |
+| One phone off for a day | 5% | 41 (94) | 197 (258) | 103 (136) | 48 (93) | 7 (56) |
+| One phone off for a day | 20% | 42 (87) | 224 (300) | 116 (170) | 64 (103) | 12 (59) |
+| One phone off for a day | 50% | 56 (113) | 364 (503) | 207 (281) | 116 (161) | 32 (75) |
 <!-- end -->
 
 One exchange of a new secret needs messages in both directions. A one-sided chat is slow because the silent side sends few pieces. Losses slow the exchange down, but no single piece matters, so they never stop it.
@@ -57,6 +88,12 @@ With X25519 only, every later message stayed readable for this thief in every th
 The same measure for the thief who has only the copy and the recording, with 32-byte pieces.
 
 <!-- saved: today -->
+| Chat pattern | 0% lost | 5% lost | 20% lost | 50% lost |
+|---|---:|---:|---:|---:|
+| Taking turns | 2 (2) | 2 (4) | 2 (6) | 5 (14) |
+| One side sends 90% | 11 (42) | 12 (43) | 16 (54) | 21 (74) |
+| Bursts | 22 (40) | 21 (37) | 21 (40) | 23 (46) |
+| One phone off for a day | 2 (42) | 2 (47) | 4 (49) | 8 (53) |
 <!-- end -->
 
 This is the recovery of X25519. It takes a message from the other side and an answer, so the chat pattern decides. The piece size hardly matters here.
@@ -68,6 +105,12 @@ No message that the copied phone had already sent or read could be opened in any
 There is one exception by design. A phone must be able to open late messages, so it keeps the keys of messages it has missed, here for up to 1,000 received messages. A copy of the phone includes those keys. They open earlier messages that were lost or still on their way. The table shows how many, as an average for each theft, with 32-byte pieces.
 
 <!-- saved: waiting -->
+| Chat pattern | 0% lost | 5% lost | 20% lost | 50% lost |
+|---|---:|---:|---:|---:|
+| Taking turns | 0 | 22.9 | 83 | 216 |
+| One side sends 90% | 0 | 21.1 | 83 | 206.5 |
+| Bursts | 0 | 20.8 | 80.8 | 205.6 |
+| One phone off for a day | 3.4 | 25.9 | 84.5 | 216.8 |
 <!-- end -->
 
 A shorter limit makes this smaller, and lets fewer late messages be read.
@@ -77,14 +120,31 @@ A shorter limit makes this smaller, and lets fewer late messages be read.
 A random sender for each message, 32-byte pieces, no losses.
 
 <!-- saved: delay -->
+| Average delay, in messages | Median (worst 5%), thief with a quantum computer | Median (worst 5%), thief without | Earlier messages still on their way, average |
+|---|---:|---:|---:|
+| none | 137 (178) | 4 (9) | 0.0 |
+| 2 | 149 (199) | 6 (13) | 1.0 |
+| 10 | 192 (257) | 11 (23) | 5.1 |
+| 50 | 307 (424) | 21 (44) | 24.8 |
 <!-- end -->
 
 ### Checks
 
 <!-- saved: checks -->
+| Check | Size | Result |
+|---|---|---|
+| Random conversations with the quick stand-in for ML-KEM: both sides have the same keys, none gets stuck | 100,000 conversations, 5,504,857 messages | 0 with different keys, 0 stuck |
+| The same with real ML-KEM-768 | 2,000 conversations, 110,562 messages | 0 with different keys, 0 stuck |
+| The split ML-KEM-768 agrees with the cryptography package, in both directions and for damaged ciphertexts | 10,000 fresh keys | 10,000 agree |
+| Altered messages are noticed, and the conversation goes on | 18,506 altered messages | 0 missed |
+| The copied keys open exactly the messages they should, and stop where the new secret takes over | 137,127,484 answers of the exposure checker | 0 differ from the prediction |
+| No message that the copied phone had already sent or read can be opened | 51,200 thefts | 0 opened |
+| Real ML-KEM-768 and the stand-in give the same counts for the same conversation | 12 conversations run twice | 12 equal |
+| Live demo with three containers: the relay's recording holds no plain text | 260 messages, 31,381 bytes recorded | 0 texts found |
 <!-- end -->
 
 <!-- saved: tests -->
+`python run.py tests`: 51 passed, 7 failed, 4 skipped. The list is in [results/tests.txt](results/tests.txt).
 <!-- end -->
 
 ## Where this code differs from the documents
