@@ -1,0 +1,117 @@
+51 passed, 7 failed, 4 skipped
+
+passed     1.0 s  test_1_message_ratchet: 1000 messages in order
+passed     0.7 s  test_1_message_ratchet: 1000 messages out of order
+passed     0.4 s  test_1_message_ratchet: a gap that is too large is refused
+passed     0.0 s  test_1_message_ratchet: a message opens only once
+passed     0.0 s  test_1_message_ratchet: bob may write first
+passed     0.0 s  test_1_message_ratchet: every message has its own key
+passed     0.0 s  test_1_message_ratchet: hkdf agrees with the library
+passed     0.2 s  test_1_message_ratchet: no clock network file or random source in the protocol
+passed     1.3 s  test_1_message_ratchet: stored keys have a limit in number and in age
+passed     0.2 s  test_1_message_ratchet: the functions change nothing they are given
+passed     0.0 s  test_1_message_ratchet: the skip loop as printed in the document gives the wrong key
+failed     0.0 s  test_1_message_ratchet: x25519 agrees with rfc 7748
+Traceback (most recent call last):
+  File "/work/tests/test_1_message_ratchet.py", line 30, in test_x25519_agrees_with_rfc_7748
+    self.assertEqual(x25519.shared(alice, x25519.public(bob)).hex(), shared)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ec555394277877e3ef665c2af39d396d8572f112cc8ce2af0972cb6a3989406d' != '4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742'
+- ec555394277877e3ef665c2af39d396d8572f112cc8ce2af0972cb6a3989406d
++ 4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742
+
+
+passed     7.9 s  test_2_split_mlkem: 100 fresh agreements with the library
+passed     0.0 s  test_2_split_mlkem: a key that is not encoded correctly is refused
+passed     0.1 s  test_2_split_mlkem: the documents hash order does not agree with the library
+passed     0.2 s  test_2_split_mlkem: the stand in has the same shape and needs the private key
+passed     0.6 s  test_2_split_mlkem: the two steps give kyber pys own ciphertext
+passed     0.0 s  test_3_chunker: a changed piece changes the result
+passed     0.1 s  test_3_chunker: every set of three header pieces is enough
+passed     0.0 s  test_3_chunker: one piece too few is not enough
+passed     0.0 s  test_3_chunker: piece counts
+passed     0.0 s  test_3_chunker: piece numbers start again after 65536
+passed     0.9 s  test_3_chunker: random sufficient sets rebuild every field
+passed     0.0 s  test_3_chunker: spare pieces alone are enough
+failed     0.1 s  test_3_chunker: the tables agree with slow multiplication
+Traceback (most recent call last):
+  File "/work/tests/test_3_chunker.py", line 35, in test_the_tables_agree_with_slow_multiplication
+    self.assertEqual(int(chunker.EXP[chunker.LOG[a] + chunker.LOG[b]]), slow_product(a, b))
+                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 262140 is out of bounds for axis 0 with size 196605
+
+passed     0.0 s  test_3_chunker: wrong sizes are refused
+passed    20.7 s  test_4_kem_ratchet: 400 random conversations agree and never get stuck
+passed     0.0 s  test_4_kem_ratchet: a late message shows why the receiving epoch comes from the message
+passed     0.0 s  test_4_kem_ratchet: a message from the future is refused
+passed     0.0 s  test_4_kem_ratchet: an altered piece of any field is noticed
+failed     0.0 s  test_4_kem_ratchet: one epoch taking turns
+Traceback (most recent call last):
+  File "/work/tests/test_4_kem_ratchet.py", line 57, in test_one_epoch_taking_turns
+    self.assertEqual(kinds[0], {HDR: 3, EK: 30, EK_CT1_ACK: 7, NONE: 4})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Counter({2: 29, 3: 7, 0: 4, 1: 3}) != {1: 3, 2: 30, 3: 7, 0: 4}
+
+passed    12.6 s  test_4_kem_ratchet: only the transitions in the table happen and all of them do
+failed     0.6 s  test_4_kem_ratchet: silence from one side never blocks the other for good
+Traceback (most recent call last):
+  File "/work/tests/test_4_kem_ratchet.py", line 95, in test_silence_from_one_side_never_blocks_the_other_for_good
+    self.assertEqual(len(reached), 11)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 10 != 11
+
+passed     0.1 s  test_4_kem_ratchet: the table in the docs is the table in the code
+passed     1.2 s  test_4_kem_ratchet: without losses both sides get the same secrets in order
+passed     0.0 s  test_5_both_ratchets: a message needs both keys
+passed     2.7 s  test_5_both_ratchets: altered messages in a rough network
+passed     0.5 s  test_5_both_ratchets: an altered piece is detected and the conversation goes on
+passed     0.9 s  test_5_both_ratchets: every single changed bit is refused
+passed     2.3 s  test_5_both_ratchets: packets survive the trip through bytes
+failed     0.3 s  test_5_both_ratchets: random bytes never crash the reader
+Traceback (most recent call last):
+  File "/work/tests/test_5_both_ratchets.py", line 56, in test_random_bytes_never_crash_the_reader
+    triple.decrypt(side[1], wire.decode(data), bytes(32))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/ratchet/triple.py", line 77, in decrypt
+    pq, pq_key = sparse.receive_key(pq, packet.pq)
+                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/work/ratchet/sparse.py", line 83, in receive_key
+    scka, epoch, key = EXCHANGES[state.exchange].receive(state.scka, header.msg)
+                                                                     ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'msg'
+
+passed    12.1 s  test_5_both_ratchets: the whole key design agrees too
+passed     0.3 s  test_6_exposure: a damaged copy reads nothing
+passed     1.0 s  test_6_exposure: a quantum computer undoes the recovery of x25519 but not of mlkem
+passed     0.4 s  test_6_exposure: messages still on their way to the copied phone are readable
+passed     1.6 s  test_6_exposure: no message from before the copy is readable
+passed     7.9 s  test_6_exposure: no old message opens with any key the thief can make
+passed     0.5 s  test_6_exposure: taking turns the last readable message is the one before the new secret
+passed     0.0 s  test_6_exposure: the checker notices a chain that keeps its old key
+passed     0.6 s  test_6_exposure: the checker notices a new secret that is not mixed in
+passed    28.5 s  test_6_exposure: with recovery readability ends where the new secret takes over
+passed     0.6 s  test_6_exposure: without recovery every later message is readable
+passed     0.0 s  test_7_live_demo: the search finds a planted text
+skipped    0.0 s  test_7_live_demo: the three containers (the containers of the live demo were not started by run.py)
+passed     9.0 s  test_7_live_demo: two phones and a relay on this machine
+passed     0.1 s  test_8_saved_runs: 100000 random conversations
+passed     0.0 s  test_8_saved_runs: 10000 agreements of the split mlkem
+failed    20.9 s  test_8_saved_runs: a saved conversation can be repeated
+Traceback (most recent call last):
+  File "/work/tests/test_8_saved_runs.py", line 60, in test_a_saved_conversation_can_be_repeated
+    row = min(random.Random(name).sample(saved(name), 40), key=lambda r: r["cpu_seconds"])
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/random.py", line 434, in sample
+    raise ValueError("Sample larger than population or is negative")
+ValueError: Sample larger than population or is negative
+
+skipped    0.0 s  test_8_saved_runs: random conversations with real mlkem (no saved run real.jsonl)
+skipped    0.0 s  test_8_saved_runs: real mlkem and the stand in give the same results (no saved run same.jsonl)
+failed     0.1 s  test_8_saved_runs: the saved demo
+Traceback (most recent call last):
+  File "/work/tests/test_8_saved_runs.py", line 68, in test_the_saved_demo
+    self.assertTrue(json.loads(path.read_text())["good"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+skipped    0.0 s  test_8_saved_runs: the thefts (no saved run delay.jsonl)

@@ -70,6 +70,8 @@ def encrypt(state, text, random64):
 
 def decrypt(state, packet, random32):
     """Returns (state, text), or raises Rejected. The state only moves on if the whole message is genuine."""
+    if (packet.pq is None) != (state.pq is None):
+        raise Rejected("the post-quantum part is missing, or should not be there")
     try:
         ec, ec_key = double.receive_key(state.ec, packet.ec, random32)
         pq, pq_key = state.pq, ZERO

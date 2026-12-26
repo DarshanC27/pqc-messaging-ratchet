@@ -16,7 +16,7 @@ ORDER = 65535
 
 
 def _tables():
-    exp = np.zeros(3 * ORDER, dtype=np.uint16)
+    exp = np.zeros(4 * ORDER + 1, dtype=np.uint16)
     log = np.zeros(ORDER + 1, dtype=np.int32)
     value = 1
     for i in range(ORDER):

@@ -7,30 +7,28 @@
  },
  "all_read": true,
  "epochs": 2,
- "bytes_recorded": 32351,
- "leaks": [
-  "alice"
- ],
+ "bytes_recorded": 31381,
+ "leaks": [],
  "control_found": true,
- "copied_before_message": 84,
+ "copied_before_message": 88,
  "theft": {
   "copy": {
    "readable_later": 2,
    "last": 2,
-   "tried_later": 177,
+   "tried_later": 173,
    "old": 0,
    "on_the_way": 2,
    "right_text": true
   },
   "copy_and_quantum": {
-   "readable_later": 108,
-   "last": 109,
-   "tried_later": 177,
+   "readable_later": 101,
+   "last": 101,
+   "tried_later": 173,
    "old": 0,
    "on_the_way": 2,
    "right_text": true
   }
  },
- "seconds": 14.4,
- "good": false
+ "seconds": 16.5,
+ "good": true
 }
