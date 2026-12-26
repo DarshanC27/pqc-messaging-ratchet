@@ -2860,34 +2860,35 @@
   },
   "all_read": true,
   "epochs": 2,
-  "bytes_recorded": 31381,
+  "bytes_recorded": 30786,
   "leaks": [],
   "control_found": true,
-  "copied_before_message": 88,
+  "copied_before_message": 93,
   "theft": {
    "copy": {
-    "readable_later": 2,
-    "last": 2,
-    "tried_later": 173,
+    "readable_later": 4,
+    "last": 4,
+    "tried_later": 168,
     "old": 0,
-    "on_the_way": 2,
+    "on_the_way": 1,
     "right_text": true
    },
    "copy_and_quantum": {
-    "readable_later": 101,
-    "last": 101,
-    "tried_later": 173,
+    "readable_later": 117,
+    "last": 117,
+    "tried_later": 168,
     "old": 0,
-    "on_the_way": 2,
+    "on_the_way": 1,
     "right_text": true
    }
   },
-  "seconds": 16.5,
+  "seconds": 17.1,
+  "recovered": true,
   "good": true
  },
  "tests": {
-  "passed": 51,
-  "failed": 7,
-  "skipped": 4
+  "passed": 72,
+  "failed": 0,
+  "skipped": 0
  }
 }

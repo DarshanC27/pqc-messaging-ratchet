@@ -32,6 +32,21 @@ def done_before(c, time, victim):
     return [i for i in range(time) if c.senders[i] == victim or (c.arrived[i] is not None and c.arrived[i] <= time)]
 
 
+def secrets_in(value):
+    """Every 32-byte string anywhere inside a state. Longer ones, up to 96 bytes, are cut into parts."""
+    if isinstance(value, bytes):
+        return {value[at:at + 32] for at in range(0, len(value) - 31, 32)} if len(value) <= 96 else set()
+    items = [*value.keys(), *value.values()] if isinstance(value, dict) else value if isinstance(value, (tuple, list, set, frozenset)) else ()
+    return set().union(*map(secrets_in, items)) if items else set()
+
+
+def any_pair_opens(packet, ad, found):
+    """Tries every value as a message key, and as a chain key that is moved on by one step, for both ratchets."""
+    ec_keys = found | {key for value in found for key in double.chain_step(value)}
+    pq_keys = found | {key for value in found for key in sparse.chain_step(value, packet.pq.n)}
+    return any(try_to_open.__wrapped__(packet, ad, ec_key, pq_key) for ec_key, pq_key in itertools.product(ec_keys, pq_keys))
+
+
 class Exposure(unittest.TestCase):
     def tearDown(self):  # the thieves remember results; a test that breaks the ratchet must not leave wrong ones behind
         for memory in (exposure.ec_chain_step, exposure.pq_chain_step, exposure.ec_root_step, exposure.exchange, try_to_open):
@@ -90,6 +105,20 @@ class Exposure(unittest.TestCase):
                     self.assertIsNone(try_to_open.__wrapped__(c.packets[i], state.ad, ec_key, pq_key))
                     tried += 1
         self.assertGreater(tried, 5000)
+
+    def test_no_value_in_the_copy_opens_an_old_message(self):
+        """Without any knowledge of what the fields mean: every value in the copied state is tried in every role."""
+        c, _, _ = steal(Design("braid", 32, FAST), "turns", when=(41, 102), count=110)
+        for time, victim, state in c.stolen:
+            found = secrets_in(state)
+            self.assertGreater(len(found), 8)
+            for i in done_before(c, time, victim)[-6:]:
+                self.assertFalse(any_pair_opens(c.packets[i], state.ad, found), (time, victim, i))
+            upcoming = next(i for i in range(time, c.clock) if c.senders[i] == victim)
+            if c.packets[upcoming].ec.key == state.ec.public:  # the same search does open the next message
+                self.assertTrue(any_pair_opens(c.packets[upcoming], state.ad, found), (time, victim, upcoming))
+                self.control = True
+        self.assertTrue(self.control)
 
     def test_messages_still_on_their_way_to_the_copied_phone_are_readable(self):
         """The exception that follows from accepting late messages: the phone must keep, or be able to make, their keys."""

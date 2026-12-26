@@ -57,9 +57,9 @@
     "Chat patterns are invented, and the counts are messages, not time"
   ],
   "tests": {
-    "passed": 51,
-    "failed": 7,
-    "skipped": 4,
+    "passed": 72,
+    "failed": 0,
+    "skipped": 0,
     "command": "python run.py tests",
     "date": "2026-12-26"
   }

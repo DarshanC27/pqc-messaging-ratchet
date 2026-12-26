@@ -76,6 +76,9 @@ class Facts:
         head = ["Chat pattern", "Lost", *(SHORT[d] for d in PQ)]
         return head, [[PATTERNS[p], percent(loss), *(both(self.at(d, p, loss)[thief]) for d in PQ)] for p in PATTERNS for loss in LOSSES]
 
+    def cost_table(self):
+        return ["Chat pattern", "Lost", *(SHORT[d] for d in PQ)], [[PATTERNS[p], percent(loss), *(num(self.at(d, p, loss)["extra"], 0) for d in PQ)] for p in PATTERNS for loss in (0, 0.5)]
+
     def today_table(self):
         return ["Chat pattern", *(f"{percent(loss)} lost" for loss in LOSSES)], [[PATTERNS[p], *(both(self.at("pieces32", p, loss)["today"]) for loss in LOSSES)] for p in PATTERNS]
 
@@ -160,6 +163,7 @@ def results_page(f):
                 "No single piece matters: spare pieces replace lost ones, so losses slow the exchange down but never stop it.",
                 note="Taking turns, thief with a quantum computer."),
         section("All chat patterns, losses and piece sizes", table(*f.big_table()),
+                "The next table has the price: the average number of bytes that each design adds to a message. Counters, piece numbers and authentication data are included.", table(*f.cost_table()),
                 note="Median of later messages readable, and in brackets the worst 5% (this many or more). Thief with a quantum computer."),
         section("Without a quantum computer the thief is shut out much sooner", table(*f.today_table()),
                 "This is the work of X25519, the classical half. A new X25519 key takes over as soon as the other side has answered, so it depends on who writes, hardly on ML-KEM or the piece size.",
@@ -237,7 +241,7 @@ def main():
         checks = markdown(["Check", "Size", "Result"], [[a, b, c] for a, b, c, _ in f.checks()]).replace("---:", "---")
         tests = "\n".join([f"`python run.py tests`: {', '.join(f'{v} {k}' for k, v in s.get('tests', {}).items())}. The list is in [results/tests.txt](results/tests.txt)."])
         fill(ROOT / "README.md", {"found": "\n".join(f"- {x}" for x in f.found), "tests": tests})
-        fill(ROOT / "REPORT.md", {"answer": f.answer, "bytes": markdown(*f.bytes_table()), "later": markdown(*f.big_table()), "spread": f"Each combination has {f.group} and {num(f.at('pieces32')['thefts'])} thefts. {f.spread}", "today": markdown(*f.today_table()),
+        fill(ROOT / "REPORT.md", {"answer": f.answer, "bytes": markdown(*f.bytes_table()), "later": markdown(*f.big_table()), "spread": f"Each combination has {f.group} and {num(f.at('pieces32')['thefts'])} thefts. {f.spread}", "today": markdown(*f.today_table()), "cost": markdown(*f.cost_table()),
                                   "waiting": markdown(*f.waiting_table()), "delay": markdown(*f.delay_table()), "checks": checks, "tests": tests})
     print("Wrote the pages" + (" and the documents" if options.out == "." else "") + f" from {options.results}/")
 

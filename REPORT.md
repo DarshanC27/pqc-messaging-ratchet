@@ -83,6 +83,21 @@ One exchange of a new secret needs messages in both directions. A one-sided chat
 
 With X25519 only, every later message stayed readable for this thief in every theft.
 
+The average number of bytes that each design adds to a message, with all counters, piece numbers and authentication data:
+
+<!-- saved: cost -->
+| Chat pattern | Lost | Whole key every 50 | 32-byte pieces | 64-byte pieces | 128-byte pieces | Whole key every message |
+|---|---:|---:|---:|---:|---:|---:|
+| Taking turns | 0% | 48 | 33 | 60 | 116 | 480 |
+| Taking turns | 50% | 72 | 32 | 59 | 112 | 482 |
+| One side sends 90% | 0% | 41 | 24 | 43 | 83 | 502 |
+| One side sends 90% | 50% | 53 | 25 | 44 | 86 | 489 |
+| Bursts | 0% | 39 | 32 | 57 | 104 | 491 |
+| Bursts | 50% | 61 | 33 | 58 | 106 | 484 |
+| One phone off for a day | 0% | 34 | 33 | 57 | 121 | 358 |
+| One phone off for a day | 50% | 70 | 31 | 57 | 109 | 509 |
+<!-- end -->
+
 ### The thief without a quantum computer
 
 The same measure for the thief who has only the copy and the recording, with 32-byte pieces.
@@ -107,8 +122,8 @@ There is one exception by design. A phone must be able to open late messages, so
 <!-- saved: waiting -->
 | Chat pattern | 0% lost | 5% lost | 20% lost | 50% lost |
 |---|---:|---:|---:|---:|
-| Taking turns | 0 | 22.9 | 83 | 216 |
-| One side sends 90% | 0 | 21.1 | 83 | 206.5 |
+| Taking turns | 0 | 22.9 | 83.0 | 216.0 |
+| One side sends 90% | 0 | 21.1 | 83.0 | 206.5 |
 | Bursts | 0 | 20.8 | 80.8 | 205.6 |
 | One phone off for a day | 3.4 | 25.9 | 84.5 | 216.8 |
 <!-- end -->
@@ -140,11 +155,11 @@ A random sender for each message, 32-byte pieces, no losses.
 | The copied keys open exactly the messages they should, and stop where the new secret takes over | 137,127,484 answers of the exposure checker | 0 differ from the prediction |
 | No message that the copied phone had already sent or read can be opened | 51,200 thefts | 0 opened |
 | Real ML-KEM-768 and the stand-in give the same counts for the same conversation | 12 conversations run twice | 12 equal |
-| Live demo with three containers: the relay's recording holds no plain text | 260 messages, 31,381 bytes recorded | 0 texts found |
+| Live demo with three containers: the relay's recording holds no plain text | 260 messages, 30,786 bytes recorded | 0 texts found |
 <!-- end -->
 
 <!-- saved: tests -->
-`python run.py tests`: 51 passed, 7 failed, 4 skipped. The list is in [results/tests.txt](results/tests.txt).
+`python run.py tests`: 72 passed, 0 failed, 0 skipped. The list is in [results/tests.txt](results/tests.txt).
 <!-- end -->
 
 ## Where this code differs from the documents
