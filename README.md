@@ -54,7 +54,7 @@ The ML-KEM key pair is used in an unusual way: the ciphertext is made in two ste
 ## Tests
 
 <!-- saved: tests -->
-`python run.py tests`: 72 passed, 0 failed, 0 skipped. The list is in [results/tests.txt](results/tests.txt).
+`python run.py tests`: 78 passed, 0 failed, 0 skipped. The list is in [results/tests.txt](results/tests.txt).
 <!-- end -->
 
 - Both sides derived the same keys in 100,000 random conversations, and none got stuck. Those used a quick stand-in for ML-KEM with the same sizes. Another set used real ML-KEM-768.

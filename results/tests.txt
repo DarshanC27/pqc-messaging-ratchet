@@ -1,70 +1,76 @@
-72 passed, 0 failed, 0 skipped
+78 passed, 0 failed, 0 skipped
 
+passed     0.1 s  test_0_chat_and_network: a perfect network delivers at once
+passed     0.7 s  test_0_chat_and_network: losses and wrong order
+passed     0.0 s  test_0_chat_and_network: median and worst 5 percent
+passed     0.1 s  test_0_chat_and_network: messages wait while the phone is off
+passed     0.0 s  test_0_chat_and_network: the chat patterns
+passed     0.1 s  test_0_chat_and_network: the theft is one copy at one moment
 passed     1.1 s  test_1_message_ratchet: 1000 messages in order
-passed     1.1 s  test_1_message_ratchet: 1000 messages out of order
-passed     0.9 s  test_1_message_ratchet: a gap that is too large is refused
+passed     0.6 s  test_1_message_ratchet: 1000 messages out of order
+passed     0.4 s  test_1_message_ratchet: a gap that is too large is refused
 passed     0.0 s  test_1_message_ratchet: a message opens only once
 passed     0.0 s  test_1_message_ratchet: bob may write first
 passed     0.0 s  test_1_message_ratchet: every message has its own key
 passed     0.0 s  test_1_message_ratchet: hkdf agrees with the library
-passed     0.3 s  test_1_message_ratchet: no clock network file or random source in the protocol
+passed     0.1 s  test_1_message_ratchet: no clock network file or random source in the protocol
 passed     1.3 s  test_1_message_ratchet: stored keys have a limit in number and in age
 passed     0.2 s  test_1_message_ratchet: the functions change nothing they are given
 passed     0.0 s  test_1_message_ratchet: the skip loop as printed in the document gives the wrong key
 passed     0.0 s  test_1_message_ratchet: x25519 agrees with rfc 7748
-passed     5.9 s  test_2_split_mlkem: 100 fresh agreements with the library
+passed     4.5 s  test_2_split_mlkem: 100 fresh agreements with the library
 passed     0.0 s  test_2_split_mlkem: a key that is not encoded correctly is refused
 passed     0.0 s  test_2_split_mlkem: the documents hash order does not agree with the library
 passed     0.1 s  test_2_split_mlkem: the stand in has the same shape and needs the private key
-passed     0.3 s  test_2_split_mlkem: the two steps give kyber pys own ciphertext
+passed     0.2 s  test_2_split_mlkem: the two steps give kyber pys own ciphertext
 passed     0.0 s  test_3_chunker: a changed piece changes the result
-passed     0.1 s  test_3_chunker: every set of three header pieces is enough
+passed     0.0 s  test_3_chunker: every set of three header pieces is enough
 passed     0.0 s  test_3_chunker: one piece too few is not enough
 passed     0.0 s  test_3_chunker: piece counts
 passed     0.0 s  test_3_chunker: piece numbers start again after 65536
-passed     1.0 s  test_3_chunker: random sufficient sets rebuild every field
+passed     0.4 s  test_3_chunker: random sufficient sets rebuild every field
 passed     0.0 s  test_3_chunker: spare pieces alone are enough
 passed     0.1 s  test_3_chunker: the tables agree with slow multiplication
 passed     0.0 s  test_3_chunker: wrong sizes are refused
-passed    15.6 s  test_4_kem_ratchet: 400 random conversations agree and never get stuck
+passed    15.9 s  test_4_kem_ratchet: 400 random conversations agree and never get stuck
 passed     0.0 s  test_4_kem_ratchet: a late message shows why the receiving epoch comes from the message
 passed     0.0 s  test_4_kem_ratchet: a message from the future is refused
 passed     0.0 s  test_4_kem_ratchet: an altered piece of any field is noticed
 passed     0.0 s  test_4_kem_ratchet: one epoch taking turns
-passed    10.3 s  test_4_kem_ratchet: only the transitions in the table happen and all of them do
+passed     3.9 s  test_4_kem_ratchet: only the transitions in the table happen and all of them do
 passed     0.3 s  test_4_kem_ratchet: silence from one side never blocks the other for good
 passed     0.0 s  test_4_kem_ratchet: the table in the docs is the table in the code
-passed     0.4 s  test_4_kem_ratchet: without losses both sides get the same secrets in order
+passed     0.3 s  test_4_kem_ratchet: without losses both sides get the same secrets in order
 passed     0.0 s  test_5_both_ratchets: a key of zeros in the header is refused
 passed     0.0 s  test_5_both_ratchets: a message needs both keys
 passed     0.0 s  test_5_both_ratchets: a message without its post quantum part is refused
-passed     1.2 s  test_5_both_ratchets: altered messages in a rough network
-passed     0.3 s  test_5_both_ratchets: an altered piece is detected and the conversation goes on
-passed     0.7 s  test_5_both_ratchets: every single changed bit is refused
-passed     0.9 s  test_5_both_ratchets: packets survive the trip through bytes
-passed     2.0 s  test_5_both_ratchets: random bytes never crash the reader
-passed     9.2 s  test_5_both_ratchets: the whole key design agrees too
+passed     0.6 s  test_5_both_ratchets: altered messages in a rough network
+passed     0.1 s  test_5_both_ratchets: an altered piece is detected and the conversation goes on
+passed     0.3 s  test_5_both_ratchets: every single changed bit is refused
+passed     0.7 s  test_5_both_ratchets: packets survive the trip through bytes
+passed     1.2 s  test_5_both_ratchets: random bytes never crash the reader
+passed     3.9 s  test_5_both_ratchets: the whole key design agrees too
 passed     0.2 s  test_6_exposure: a damaged copy reads nothing
 passed     0.7 s  test_6_exposure: a quantum computer undoes the recovery of x25519 but not of mlkem
-passed     0.6 s  test_6_exposure: messages still on their way to the copied phone are readable
-passed     1.3 s  test_6_exposure: no message from before the copy is readable
-passed     6.6 s  test_6_exposure: no old message opens with any key the thief can make
-passed     7.2 s  test_6_exposure: no value in the copy opens an old message
-passed     1.0 s  test_6_exposure: taking turns the last readable message is the one before the new secret
+passed     0.2 s  test_6_exposure: messages still on their way to the copied phone are readable
+passed     0.7 s  test_6_exposure: no message from before the copy is readable
+passed     3.4 s  test_6_exposure: no old message opens with any key the thief can make
+passed     3.7 s  test_6_exposure: no value in the copy opens an old message
+passed     0.2 s  test_6_exposure: taking turns the last readable message is the one before the new secret
 passed     0.0 s  test_6_exposure: the checker notices a chain that keeps its old key
-passed     1.0 s  test_6_exposure: the checker notices a new secret that is not mixed in
-passed    20.5 s  test_6_exposure: with recovery readability ends where the new secret takes over
-passed     0.4 s  test_6_exposure: without recovery every later message is readable
+passed     0.3 s  test_6_exposure: the checker notices a new secret that is not mixed in
+passed     8.3 s  test_6_exposure: with recovery readability ends where the new secret takes over
+passed     0.1 s  test_6_exposure: without recovery every later message is readable
 passed     0.0 s  test_7_live_demo: the search finds a planted text
-passed     0.2 s  test_7_live_demo: the three containers
-passed     6.6 s  test_7_live_demo: two phones and a relay on this machine
-passed     0.1 s  test_8_saved_runs: 100000 random conversations
+passed     0.1 s  test_7_live_demo: the three containers
+passed     6.2 s  test_7_live_demo: two phones and a relay on this machine
+passed     0.0 s  test_8_saved_runs: 100000 random conversations
 passed     0.0 s  test_8_saved_runs: 10000 agreements of the split mlkem
-passed    17.6 s  test_8_saved_runs: a saved conversation can be repeated
+passed     6.0 s  test_8_saved_runs: a saved conversation can be repeated
 passed     0.0 s  test_8_saved_runs: random conversations with real mlkem
-passed     0.3 s  test_8_saved_runs: real mlkem and the stand in give the same results
+passed     0.4 s  test_8_saved_runs: real mlkem and the stand in give the same results
 passed     0.0 s  test_8_saved_runs: the saved demo
-passed     0.2 s  test_8_saved_runs: the thefts
+passed     0.4 s  test_8_saved_runs: the thefts
 passed     0.0 s  test_9_documents: all ten steps are in the picture the readme and the story
 passed     0.1 s  test_9_documents: every link to a file works
 passed     0.0 s  test_9_documents: the findings in the text hold in the saved runs

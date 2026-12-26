@@ -161,7 +161,7 @@ Each line comes from 8 conversations and 512 thefts.
 <!-- end -->
 
 <!-- saved: tests -->
-`python run.py tests`: 72 passed, 0 failed, 0 skipped. The list is in [results/tests.txt](results/tests.txt).
+`python run.py tests`: 78 passed, 0 failed, 0 skipped. The list is in [results/tests.txt](results/tests.txt).
 <!-- end -->
 
 ## Where this code differs from the documents
