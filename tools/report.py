@@ -61,7 +61,7 @@ class Facts:
             f"whole key in every message. The pieces add {num(p32['extra'], 0)}, {num(self.at('pieces64')['extra'], 0)}, {num(p128['extra'], 0)} and {num(whole['extra'], 0)} bytes to an average message.",
             f"**The chat pattern matters as much as the piece size.** If one side sends 90% of the messages, 32-byte pieces leave {n(later(slow)['median'])} later messages "
             f"readable instead of {n(later(p32)['median'])}. Losing half of all messages makes it {n(later(self.at('pieces32', loss=0.5))['median'])}.",
-            f"**Pieces are for keeping every message small, not for speed.** Sending the whole key once every 50 messages recovered after a median of "
+            f"**Pieces keep every message small, and recover more slowly.** Sending the whole key once every 50 messages recovered after a median of "
             f"{n(later(fifty)['median'])} messages at {num(fifty['extra'], 0)} bytes per message on average, but single messages grew by up to {num(fifty['extra_max'])} bytes. "
             f"With 32-byte pieces no message grew by more than {num(p32['extra_max'])} bytes.",
             f"**X25519 alone never recovers from this thief.** In all {num(self.never)} thefts without ML-KEM, every later message stayed readable. "
@@ -90,6 +90,11 @@ class Facts:
     def waiting_table(self):
         return (["Chat pattern", *(f"{percent(loss)} lost" for loss in LOSSES)],
                 [[PATTERNS[p], *(num(v, 1) if (v := self.at("pieces32", p, loss)["on_the_way"]) else "0" for loss in LOSSES)] for p in PATTERNS])
+
+    @property
+    def delay_size(self):
+        cell = next(iter(self.s["delay"].values()))
+        return f"Each line comes from {cell['conversations']} conversations and {num(cell['thefts'])} thefts."
 
     def delay_table(self):
         rows = sorted(self.s["delay"].items(), key=lambda kv: float(kv[0]))
@@ -126,7 +131,7 @@ METHOD = lambda f: [
     "A simulator plays conversations with four chat patterns over a network that loses, delays and reorders messages. At 32 moments in each conversation it copies the whole state of one phone, and then of the other. "
     "The exposure checker gets that copy and the recording of all traffic, makes every key it can, and tries to decrypt every message. "
     "There are two thieves. One has only the copy and the recording. The other also has a quantum computer later, which the simulator plays by handing over the private key behind every X25519 public key in the recording.",
-    f"Every table entry comes from {f.group} and {num(f.at('pieces32')['thefts'])} thefts. {f.spread} "
+    f"Every entry in the large table comes from {f.group} and {num(f.at('pieces32')['thefts'])} thefts. {f.spread} "
     "Most conversations use a quick stand-in for ML-KEM with the same sizes and the same interface. Real ML-KEM-768 is used in its own runs, listed above, and gives the same counts.",
 ]
 LIMITS = [
@@ -177,7 +182,7 @@ def results_page(f):
     if s["delay"]:
         shortest, *_, longest = sorted(s["delay"], key=float)
         slower = s["delay"][longest]["later"]["median"] / s["delay"][shortest]["later"]["median"]
-        parts.append(section(f"With an average delay of {num(float(longest))} messages, recovery takes {num(slower, 1)} times as long", table(*f.delay_table()), note="32-byte pieces, a random sender for every message, no losses."))
+        parts.append(section(f"With an average delay of {num(float(longest))} messages, recovery takes {num(slower, 1)} times as long", table(*f.delay_table()), note=f"32-byte pieces, a random sender for every message, no losses. {f.delay_size}"))
     parts += [
         section("Every check passed" if all(ok for *_, ok in checks) else "Some checks did not pass",
                 grid(["Size of the check", "Result"], [(what, [("info", size), ("good" if ok else "bad", result)]) for what, size, result, ok in checks], "Check"),
@@ -242,7 +247,7 @@ def main():
         tests = "\n".join([f"`python run.py tests`: {', '.join(f'{v} {k}' for k, v in s.get('tests', {}).items())}. The list is in [results/tests.txt](results/tests.txt)."])
         fill(ROOT / "README.md", {"found": "\n".join(f"- {x}" for x in f.found), "tests": tests})
         fill(ROOT / "REPORT.md", {"answer": f.answer, "bytes": markdown(*f.bytes_table()), "later": markdown(*f.big_table()), "spread": f"Each combination has {f.group} and {num(f.at('pieces32')['thefts'])} thefts. {f.spread}", "today": markdown(*f.today_table()), "cost": markdown(*f.cost_table()),
-                                  "waiting": markdown(*f.waiting_table()), "delay": markdown(*f.delay_table()), "checks": checks, "tests": tests})
+                                  "waiting": markdown(*f.waiting_table()), "delay": f.delay_size + "\n\n" + markdown(*f.delay_table()), "checks": checks, "tests": tests})
     print("Wrote the pages" + (" and the documents" if options.out == "." else "") + f" from {options.results}/")
 
 

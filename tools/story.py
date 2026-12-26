@@ -68,7 +68,7 @@ def make(s):
                [storykit.card(d.animal("raccoon", "happy", pose="up"), "No super key", "Every note!", "X25519 only: this thief never loses access"),
                 storykit.card(d.animal("raccoon", "sad"), "Small pieces", f"{whole(small['median'])} notes", f"32-byte pieces. Worst 5% of thefts: {num(small['worst'])} or more"),
                 storykit.card(d.animal("raccoon", "sad"), "Bigger pieces", f"{whole(big['median'])} notes",
-                              f"128-byte pieces add {num(s['grid']['pieces128/turns/0']['extra'], 0)} bytes to a message, not {num(one['extra'], 0)}")]),
+                              f"128-byte pieces. Worst 5% of thefts: {num(big['worst'])} or more")]),
         end=("Now you! Change your secret word after every sentence.", f"If only one friend writes, it takes much longer: {whole(slow['median'])} notes when one side sends 90%. "
              "This project is for study only. Use a real messaging app for real secrets.",
              d.g(-190, 0, .95, d.animal("cat", pose="wave")) + d.g(0, 0, .8, super_key()) + d.g(190, 0, .95, d.animal("bear", pose="wave")), "Ana and Bo wave. The super key shines between them."))

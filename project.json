@@ -4,10 +4,10 @@
   "title": "A post-quantum messaging ratchet, and how fast it recovers from a key theft",
   "tagline": "A study model of a post-quantum messaging ratchet, and a simulator that steals its keys",
   "question": "After a one-time copy of one side's keys, how many later messages are readable, and how does that depend on chat pattern, message loss and piece size?",
-  "answer": "With 32-byte pieces, two people who take turns and no losses, a thief who copied one phone's keys, recorded all traffic and later gets a quantum computer can read a median of 123 later messages (166 or more in the worst 5% of thefts). It is 33 with 128-byte pieces, and 564 with 32-byte pieces if one side sends 90% of the messages. No message that the copied phone had already sent or read was readable in any of 51,200 simulated thefts.",
+  "answer": "With 32-byte pieces, two people who take turns and no losses, a thief who copied one phone's keys, recorded all traffic and later gets a quantum computer can read a median of 127 later messages (166 or more in the worst 5% of thefts). It is 33 with 128-byte pieces, and 558 with 32-byte pieces if one side sends 90% of the messages. No message that the copied phone had already sent or read was readable in any of 100,352 simulated thefts.",
   "headline": [
     {
-      "value": "123",
+      "value": "127",
       "label": "later messages readable after a theft (median, 32-byte pieces, taking turns, quantum thief)"
     },
     {
@@ -16,7 +16,7 @@
     },
     {
       "value": "0",
-      "label": "already handled messages opened in 51,200 simulated thefts"
+      "label": "already handled messages opened in 100,352 simulated thefts"
     }
   ],
   "steps": [

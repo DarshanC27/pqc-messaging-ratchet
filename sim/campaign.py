@@ -161,7 +161,7 @@ def jobs(name, quick):
     span, thefts = (300, 6) if quick else (1500, 32)
     if name == "grid":
         return theft_job, [(design, pattern, loss, 0, number, span, thefts, "standin")
-                           for number in range(1 if quick else 8) for pattern in GRID_PATTERNS for loss in LOSSES
+                           for number in range(1 if quick else 16) for pattern in GRID_PATTERNS for loss in LOSSES
                            for design in DESIGNS]
     if name == "delay":
         return theft_job, [("pieces32", "coin", 0, delay, number, span, thefts, "standin")

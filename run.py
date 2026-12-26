@@ -1,6 +1,6 @@
 """One command for the whole project (Windows, macOS or Linux; needs Python 3 and Docker).
 
-  python run.py          everything: tests, all long runs, the live demo and the pages (about 40 minutes the first time)
+  python run.py          everything: tests, all long runs, the live demo and the pages (about 50 minutes the first time)
   python run.py quick    the same at a small scale, kept apart in results/work/quick (a few minutes)
   python run.py tests    only the tests, including a short live demo
   python run.py demo     only the live demo: Alice, Bob and a mail relay in three containers
@@ -9,6 +9,7 @@
 Long runs save every finished part at once, so a run that was stopped carries on where it was. Everything runs in Docker
 containers with a memory limit. Only making the image, the first time, uses the internet. No port is opened on this computer.
 """
+import functools
 import os
 import secrets
 import shutil
@@ -22,11 +23,17 @@ IMAGE = "pqclab-p06-tools:1"
 NETWORK, SUBNET = "pqclab-p06-chat", "10.77.6.0/24"
 RELAY, ALICE, BOB = "10.77.6.10", "10.77.6.11", "10.77.6.12"
 RUNS = ("kem", "soak", "real", "grid", "delay", "same")
-WORKERS = min(4, max(2, (os.cpu_count() or 4) - 2))
 
 
 def docker(*args, **options):
     return subprocess.run(["docker", *map(str, args)], check=options.pop("check", True), **options)
+
+
+@functools.cache
+def processors():
+    """How many processors Docker has. It refuses a limit above that."""
+    answer = subprocess.run(["docker", "info", "--format", "{{.NCPU}}"], capture_output=True, text=True).stdout.strip()
+    return min(4, int(answer)) if answer.isdigit() and answer != "0" else 1
 
 
 def make_image():
@@ -41,13 +48,13 @@ def make_image():
 def limits(name, memory, cpus=1):
     """The same careful settings for every container."""
     as_me = ["--user", f"{os.getuid()}:{os.getgid()}"] if hasattr(os, "getuid") else []
-    return ["--name", f"pqclab-p06-{name}", "--memory", memory, "--cpus", str(cpus), "--cap-drop", "ALL", "--security-opt",
+    return ["--name", f"pqclab-p06-{name}", "--memory", memory, "--cpus", str(min(cpus, processors())), "--cap-drop", "ALL", "--security-opt",
             "no-new-privileges", "-e", "HOME=/tmp", *as_me]
 
 
 def box(name, *command, memory="900m", cpus=4, check=True):
     """Runs one command in a container without any network. The project folder is mounted at /work."""
-    began = time.time()
+    began, command = time.time(), [str(part) for part in command]
     done = docker("run", "--rm", *limits(f"{name}-{os.getpid()}", memory, cpus), "--network", "none", "-v", f"{ROOT}:/work", IMAGE,
                   "nice", "-n", "10", "python", *command, check=check)
     print(f"-- {' '.join(command)}: {time.time() - began:.0f} s\n", flush=True)
@@ -112,13 +119,13 @@ def main():
         shutil.rmtree(ROOT / out, ignore_errors=True)
         failed = tests()
         for name in RUNS:
-            box(name, "-m", "sim.campaign", name, "--quick", "--out", out, "--workers", str(WORKERS))
+            box(name, "-m", "sim.campaign", name, "--quick", "--out", out, "--workers", processors())
         failed |= live_demo("results/work/demo", 60, 20, f"{out}/demo.json")
         box("report", "tools/report.py", "--results", out, "--out", out, memory="300m", cpus=1)
         print(f"The small run is in {out}. Open {out}/results.html.")
     else:
         for name in RUNS:
-            box(name, "-m", "sim.campaign", name, "--workers", str(WORKERS))
+            box(name, "-m", "sim.campaign", name, "--workers", processors())
         failed = live_demo("results/work/demo", 130, 40, "results/demo.json")
         box("report", "tools/report.py", memory="300m", cpus=1)  # the tests compare the documents with the saved runs
         failed |= tests()

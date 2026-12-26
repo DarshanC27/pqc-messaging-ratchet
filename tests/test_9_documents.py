@@ -66,7 +66,7 @@ class Documents(unittest.TestCase):
         for cell in self.s["grid"].items():
             never = cell[1]["later"]["never"]
             self.assertEqual(never, cell[1]["thefts"] if cell[0].startswith("classical") else 0, cell[0])
-            self.assertEqual(cell[1]["thefts"], 512, cell[0])
+            self.assertEqual(cell[1]["thefts"], 1024, cell[0])
         self.assertLess(at("pieces32", thief="today")["median"], 5)
         self.assertTrue(json.loads(read("project.json"))["answer"])
 
