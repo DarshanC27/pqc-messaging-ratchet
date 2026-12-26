@@ -1,0 +1,28 @@
+{
+  "id": "P06",
+  "slug": "pqc-messaging-ratchet",
+  "title": "",
+  "tagline": "A study model of a post-quantum messaging ratchet, and a simulator that steals its keys",
+  "question": "",
+  "answer": "",
+  "headline": [],
+  "steps": [
+    "A chat script sends a message through the message ratchet, which gives it a key of its own",
+    "The KEM ratchet cuts a fresh ML-KEM-768 key into small pieces, one for each message",
+    "A network model loses, delays and reorders the messages",
+    "Bob rebuilds the key and answers, and both sides mix the new secret in",
+    "A state-loss event copies one side's keys, once",
+    "The exposure checker tries the copied keys on every recorded message",
+    "The results show how many messages passed until the chat was private again"
+  ],
+  "stack": ["Python 3.13", "Docker", "NumPy", "kyber-py", "cryptography"],
+  "algorithms": ["ML-KEM-768", "X25519", "AES-256-SIV", "HKDF-SHA-256", "Reed-Solomon over GF(2^16)"],
+  "standards": ["Signal ML-KEM Braid, revision 1", "Signal Double Ratchet, revision 4", "FIPS 203", "RFC 7748", "RFC 5869", "RFC 5297"],
+  "limits": [
+    "For study only: not constant-time, not reviewed, not for real messages",
+    "No handshake, header encryption or group chats; every run starts from a secret made for that run",
+    "The simulated thief copies the keys once and only listens",
+    "Chat patterns are invented, and the counts are messages, not time"
+  ],
+  "tests": {"passed": 0, "failed": 0, "skipped": 0, "command": "python run.py tests", "date": "2026-12-26"}
+}
